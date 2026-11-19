@@ -1,14 +1,8 @@
-const CACHE_NAME="dana-store-v3-2026-11-19";
+const CACHE_NAME="dana-store-v4-2026-11-19";
 const CORE=[
   "/",
   "/manifest.webmanifest",
-  "/assets/dana-store-logo.png",
-  "/assets/pure-black-poster.webp",
-  "/assets/original-3in1-poster.webp",
-  "/assets/strong-italiano-poster.webp",
-  "/assets/no-added-sugar-poster.webp",
-  "/assets/cappuccino-classic-poster.webp",
-  "/assets/latte-poster.webp"
+  "/assets/dana-store-logo.png"
 ];
 
 self.addEventListener("install",event=>{
@@ -53,7 +47,7 @@ self.addEventListener("fetch",event=>{
     return;
   }
 
-  // Cache static same-origin assets on demand; avoid pre-caching unused product files.
+  // Cache static same-origin assets only after they are requested.
   if(url.pathname.startsWith("/assets/")||url.pathname==="/manifest.webmanifest"){
     event.respondWith(
       caches.match(request).then(cached=>{
