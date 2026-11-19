@@ -4,8 +4,9 @@
   "lang": "fa",
   "dir": "rtl",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#fffaf2",
   "theme_color": "#24160f",
-  "description": "فروشگاه آنلاین قهوه‌های Good Day"
+  "description": "فروشگاه آنلاین قهوه‌های Good Day در آبادان"
 }
