@@ -1,0 +1,11 @@
+{
+  "name": "DANA STORE",
+  "short_name": "DANA",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf2",
+  "theme_color": "#24160f",
+  "description": "فروشگاه آنلاین قهوه‌های Good Day"
+}
