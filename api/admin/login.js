@@ -1,4 +1,4 @@
-const { send, originAllowed, cookieOptions, createSession, verifyPassword, rateLimit } = require("./_auth");
+const { send, originAllowed, cookieOptions, createSession, verifyPassword, rateLimit } = require("../../lib/admin-auth");
 module.exports = async function handler(req,res) {
   res.setHeader("Cache-Control","no-store, max-age=0");
   if (req.method !== "POST") { res.setHeader("Allow","POST"); return send(res,405,{ok:false,error:"method_not_allowed"}); }
