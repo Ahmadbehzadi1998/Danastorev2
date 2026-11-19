@@ -1,8 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dana-store.vercel.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/pure-black-poster.webp</image:loc>
+      <image:title>پوستر قهوه Good Day Pure Black</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/original-3in1-poster.webp</image:loc>
+      <image:title>پوستر قهوه Good Day Original سه در یک</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/strong-italiano-poster.webp</image:loc>
+      <image:title>پوستر کاپوچینو Good Day Strong Italiano</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/no-added-sugar-poster.webp</image:loc>
+      <image:title>پوستر کاپوچینو Good Day بدون شکر افزوده</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/cappuccino-classic-poster.webp</image:loc>
+      <image:title>پوستر کاپوچینو Good Day کلاسیک</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://dana-store.vercel.app/assets/latte-poster.webp</image:loc>
+      <image:title>پوستر قهوه Good Day Latte</image:title>
+    </image:image>
   </url>
 </urlset>
