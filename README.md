@@ -1,30 +1,54 @@
 # DANA STORE V2
 
-A fresh, bilingual-ready Persian RTL storefront for DANA STORE and the Good Day coffee collection.
+فروشگاه فارسی و راست‌به‌چپ DANA STORE برای مجموعهٔ قهوه‌های Good Day.
 
-## Current implementation
-- Responsive storefront and product catalog with six Good Day product entries.
-- Cart with quantity controls and local persistence.
-- Order-message generation for Instagram and WhatsApp handoff.
-- Feature showcase for DANA Rewards, Smart Coffee Finder, Daily Price Manager, Campaign Studio, Instagram CRM, AI Sales Assistant, Analytics Dashboard, and WhatsApp Ordering.
-- Order-box size presentation (Small / Medium / Large).
-- No fabricated prices: customers are prompted to confirm current price and availability.
+## امکانات فعال
+- کاتالوگ واکنش‌گرا با شش محصول.
+- سبد خرید محلی با ذخیره‌سازی در مرورگر.
+- سفارش از طریق واتساپ و اینستاگرام.
+- قیمت به‌صورت استعلام؛ پرداخت آنلاین و مدیریت موجودی در این نسخه فعال نیست.
+- تصاویر WebP محصولات و لوگوی رسمی.
+- PWA و Service Worker.
+- صفحهٔ ورود مدیریت در `/admin.html` با نشست امن سمت سرور.
 
-## Run locally
-Open `index.html` in a browser or serve the repository root with any static web server.
+## اجرای محلی
+سایت استاتیک است و می‌توان فایل‌ها را با یک وب‌سرور محلی اجرا کرد. توابع احراز هویت مدیر به محیط Vercel و Node.js نیاز دارند.
 
-## Product image assets
-The product entries currently reference:
-- `assets/pure-black.jpg`
-- `assets/original.jpg`
-- `assets/strong-italiano.jpg`
-- `assets/no-sugar.jpg`
-- `assets/classic.jpg`
-- `assets/latte.jpg`
+## راه‌اندازی احراز هویت مدیر در Vercel
+برای فعال‌کردن ورود مدیر، دو متغیر محیطی فقط در Production تعریف کنید:
 
-Add the six original product photos at these paths to replace the built-in coffee placeholders. Keep package artwork unchanged.
+- `ADMIN_PASSWORD_HASH`: هش scrypt رمز مدیر.
+- `SESSION_SECRET`: یک مقدار تصادفی رمزنگاری‌شده با حداقل ۳۲ بایت.
 
-## Important
-This is an initial front-end foundation. Admin authentication, persistent database, customer CRM, rewards ledger, live price management, campaign export, AI integration, and analytics data pipeline are not implemented yet. Do not treat the feature showcase as proof those backend services exist.
+### تولید هش رمز
+روی رایانهٔ امن و مورد اعتماد، با Node.js اجرا کنید:
 
-No existing DANA STORE production site is modified by this repository.
+```bash
+node scripts/hash-admin-password.mjs
+```
+
+رمز باید حداقل ۱۴ کاراکتر باشد. خروجی `ADMIN_PASSWORD_HASH=...` را فقط به‌عنوان مقدار متغیر محیطی در Vercel وارد کنید؛ آن را در GitHub، کد سایت یا چت قرار ندهید.
+
+برای `SESSION_SECRET` یک مقدار تصادفی تولید کنید:
+
+```bash
+node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"
+```
+
+در Vercel → Project → Settings → Environment Variables، هر دو متغیر را برای Production اضافه کنید و سپس یک Production Deployment جدید بسازید.
+
+ورود مدیر:
+`https://dana-store.vercel.app/admin.html`
+
+نشست با کوکی HttpOnly، Secure، SameSite=Strict و عمر ۸ ساعت صادر می‌شود. APIهای مدیر در `/api/admin/` قرار دارند و پاسخ‌هایشان cache نمی‌شوند.
+
+## امنیت
+- رمز مدیر به‌صورت متن ساده ذخیره نمی‌شود.
+- بررسی رمز با scrypt و مقایسهٔ زمان‌ثابت انجام می‌شود.
+- نشست با HMAC-SHA256 امضا می‌شود.
+- محدودیت تلاش ورود در حافظهٔ هر instance وجود دارد؛ این محدودیت بین تمام instanceهای serverless توزیع‌شده نیست. برای rate limit سراسری باید سرویس ذخیره‌سازی توزیع‌شده متصل شود.
+- هدرهای امنیتی در `vercel.json` تعریف شده‌اند.
+- صفحهٔ مدیریت و API از ایندکس موتورهای جست‌وجو مستثنا هستند.
+
+## دامنهٔ اصلی
+https://dana-store.vercel.app
