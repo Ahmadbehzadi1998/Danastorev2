@@ -2,9 +2,22 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#24160f"><meta name="description" content="DANA STORE؛ فروشگاه آنلاین قهوه‌های Good Day در آبادان. سفارش آسان از اینستاگرام و واتساپ.">
-<title>DANA STORE | قهوه، به سبک دانا</title>
+<meta name="theme-color" content="#24160f">
+<meta name="description" content="DANA STORE؛ فروشگاه آنلاین قهوه‌های Good Day در آبادان. مشاهدهٔ محصولات و ثبت سفارش مستقیم از واتساپ و اینستاگرام.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://danastorev2.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="DANA STORE"><meta property="og:title" content="DANA STORE | قهوه، به سبک دانا">
+<meta property="og:description" content="مجموعهٔ قهوه‌های Good Day؛ انتخاب محصول و سفارش آسان از DANA STORE در آبادان.">
+<meta property="og:url" content="https://danastorev2.vercel.app/">
+<meta property="og:image" content="https://danastorev2.vercel.app/assets/cappuccino-classic-poster.webp">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="DANA STORE | قهوه، به سبک دانا">
+<meta name="twitter:description" content="قهوه‌های Good Day با سفارش آسان از DANA STORE.">
+<title>DANA STORE | فروشگاه قهوه‌های Good Day در آبادان</title>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/assets/dana-store-logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/dana-store-logo.png">
+<link rel="preload" as="image" href="/assets/cappuccino-classic-poster.webp" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"DANA STORE","alternateName":"آنلاین‌شاپ دانا","description":"فروشگاه آنلاین قهوه‌های Good Day در آبادان؛ سفارش از واتساپ و اینستاگرام.","url":"https://danastorev2.vercel.app/","image":"https://danastorev2.vercel.app/assets/dana-store-logo.png","telephone":"+989106008116","address":{"@type":"PostalAddress","addressLocality":"آبادان","addressRegion":"خوزستان","addressCountry":"IR"},"sameAs":["https://www.instagram.com/danastore.abadan/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +33,7 @@
 @media(max-width:700px){.productMessageActions{gap:6px}.posterOrderCard .productMessageActions .contactLink{min-height:40px;padding:8px 3px;font-size:10px;border-width:1.5px}}</style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · سفارش آسان در آبادان</div>
-<header class="nav"><div class="wrap navin"><a class="brand" href="#"><div class="mark"><img src="/assets/dana-store-logo.png" alt="DANA STORE" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div>DANA STORE<small>آنلاین‌شاپ دانا · قهوه و نوشیدنی</small></div></a><nav class="links"><a href="#orders">محصولات</a><a href="#footer">ارتباط با ما</a></nav><div class="actions"><button class="btn outline" onclick="openCart()">سبد <span id="count">۰</span></button><a class="btn dark" href="https://www.instagram.com/danastore.abadan/" target="_blank">اینستاگرام</a></div></div></header>
+<header class="nav"><div class="wrap navin"><a class="brand" href="#"><div class="mark"><img src="/assets/dana-store-logo.png" alt="DANA STORE" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div>DANA STORE<small>آنلاین‌شاپ دانا · قهوه و نوشیدنی</small></div></a><nav class="links"><a href="#orders">محصولات</a><a href="#footer">ارتباط با ما</a></nav><div class="actions"><button class="btn outline" onclick="openCart()">سبد <span id="count">۰</span></button><a class="btn dark" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">اینستاگرام</a></div></div></header>
 <main>
 <section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">DANA STORE · GOOD DAY COLLECTION</div><h1>لحظه‌ات را با <span>قهوهٔ خوب</span> شروع کن.</h1><p>مجموعه‌ای از قهوه‌های Good Day برای سلیقه‌های متفاوت؛ انتخاب محصول، ساخت سبد خرید و ثبت سفارش مستقیم و ساده.</p><div class="heroBtns"><a class="btn dark" href="#orders">مشاهدهٔ محصولات</a></div></div><div class="heroVisual"><div class="cup">☕</div><div class="heroTag"><b>Good Day</b><span>یک انتخاب خوش‌طعم برای هر روز</span></div></div></div></section><section class="order" id="orders"><div class="wrap">
 <div class="sectionHead"><div><div class="eyebrow">DANA STORE · GOOD DAY</div><h2>محصولات گوددی</h2><p>محصول موردنظرت را انتخاب کن و مستقیم سفارش بده.</p></div></div>
@@ -45,7 +58,7 @@ const products=[
 {id:4,name:"Cappuccino No Added Sugar",fa:"کاپوچینو بدون شکر",desc:"بدون شکر افزوده · ۲۰ ساشه",image:"/assets/cappuccino-no-added-sugar.webp"},
 {id:5,name:"Cappuccino Classic",fa:"کاپوچینو کلاسیک",desc:"کاپوچینو کلاسیک · ۲۰ ساشه",image:"/assets/cappuccino-classic.webp"},
 {id:6,name:"Good Day Latte",fa:"لاته",desc:"لاته · ۱۰ ساشه · ۲۸۰ گرم",image:"/assets/latte.webp"}];
-let cart=JSON.parse(localStorage.getItem("dana-cart-v2")||"[]");
+let cart=[];try{const saved=JSON.parse(localStorage.getItem("dana-cart-v2")||"[]");cart=Array.isArray(saved)?saved.filter(x=>x&&Number.isInteger(x.id)&&products.some(p=>p.id===x.id)&&Number.isInteger(x.qty)&&x.qty>0):[]}catch(e){cart=[]}
 const fa=n=>new Intl.NumberFormat("fa-IR").format(n);
 function render(){try{document.getElementById("productGrid").innerHTML=products.map(p=>`<article class="product"><span class="tag">GOOD DAY</span><div class="photo"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="placeholder" style="display:none">☕</span></div><h3>${p.fa}</h3><p>${p.name}</p><div class="prodFoot"><span class="price">قیمت روز · استعلام</span><button class="add" onclick="add(${p.id})">افزودن +</button></div></article>`).join("");}catch(e){}updateCount();}}
 function updateCount(){let n=cart.reduce((a,b)=>a+b.qty,0);["count","floatCount"].forEach(id=>document.getElementById(id).textContent=fa(n));localStorage.setItem("dana-cart-v2",JSON.stringify(cart))}
@@ -56,6 +69,8 @@ function openCart(){document.getElementById("cartModal").classList.add("show");r
 function renderCart(){let el=document.getElementById("cartItems");el.innerHTML=(cart.length?cart.map(x=>{let p=products.find(p=>p.id===x.id);return `<div class="cartrow"><span>${p.fa}</span><span><button onclick="change(${x.id},-1)">−</button> ${fa(x.qty)} <button onclick="change(${x.id},1)">+</button></span></div>`}).join(""):"سبد خرید خالی است.")}
 function change(id,d){let x=cart.find(x=>x.id===id);if(x){x.qty+=d;if(x.qty<=0)cart=cart.filter(y=>y.id!==id)}updateCount();renderCart()}
 function sendOrder(channel){if(!cart.length){toast("سبد خرید خالی است");return}let name=document.getElementById("customer").value||"مشتری";let note=document.getElementById("note").value;let lines=cart.map(x=>{let p=products.find(p=>p.id===x.id);return "• "+p.fa+" ("+p.name+") × "+x.qty}).join("\n");let msg="سلام، سفارش جدید از DANA STORE\nنام: "+name+"\n"+lines+"\nتوضیحات: "+note+"\nلطفاً موجودی و قیمت روز را اعلام کنید.";let url=channel==="whatsapp"?"https://wa.me/989106008116?text="+encodeURIComponent(msg):"https://www.instagram.com/danastore.abadan/";if(channel==="instagram"){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(()=>toast("متن سفارش کپی شد؛ آن را در دایرکت جای‌گذاری کنید")).catch(()=>toast("متن سفارش را از پنجرهٔ سفارش کپی کنید"))}else{toast("متن سفارش را از پنجرهٔ سفارش کپی کنید")}}window.location.href=url;}
-render();
+updateCount();
+window.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}
 </script></body></html>
 <!-- preview-only order box poster layout -->
