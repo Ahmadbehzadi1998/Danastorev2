@@ -1,0 +1,74 @@
+const crypto = require("node:crypto");
+const { promisify } = require("node:util");
+const scrypt = promisify(crypto.scrypt);
+const COOKIE = "__Host-dana_admin";
+const MAX_AGE = 8 * 60 * 60;
+const attempts = new Map();
+
+function send(res, status, body) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.end(JSON.stringify(body));
+}
+function secret() {
+  const value = process.env.SESSION_SECRET || "";
+  if (Buffer.byteLength(value) < 32) throw new Error("SESSION_SECRET must contain at least 32 bytes");
+  return value;
+}
+function originAllowed(req) {
+  const origin = req.headers.origin;
+  if (!origin) return false;
+  try { return new URL(origin).host === req.headers.host; } catch { return false; }
+}
+function sign(value) {
+  return crypto.createHmac("sha256", secret()).update(value).digest("base64url");
+}
+function cookieOptions(value, maxAge) {
+  return `${COOKIE}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
+}
+function readCookie(req) {
+  const raw = req.headers.cookie || "";
+  const item = raw.split(";").map(x => x.trim()).find(x => x.startsWith(COOKIE + "="));
+  return item ? item.slice(COOKIE.length + 1) : "";
+}
+function verifySession(req) {
+  const token = readCookie(req);
+  const [payload, signature, extra] = token.split(".");
+  if (!payload || !signature || extra) return null;
+  const expected = Buffer.from(sign(payload));
+  const supplied = Buffer.from(signature);
+  if (expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) return null;
+  try {
+    const data = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+    if (data.role !== "admin" || !Number.isInteger(data.exp) || data.exp < Math.floor(Date.now()/1000)) return null;
+    return data;
+  } catch { return null; }
+}
+function createSession() {
+  const now = Math.floor(Date.now()/1000);
+  const payload = Buffer.from(JSON.stringify({ role:"admin", iat:now, exp:now+MAX_AGE, nonce:crypto.randomBytes(16).toString("hex") })).toString("base64url");
+  return payload + "." + sign(payload);
+}
+async function verifyPassword(password) {
+  const stored = process.env.ADMIN_PASSWORD_HASH || "";
+  const parts = stored.split("$");
+  if (parts.length !== 3 || parts[0] !== "scrypt") return false;
+  const [, salt, hash] = parts;
+  if (!/^[a-f0-9]{32,128}$/i.test(salt) || !/^[a-f0-9]{128}$/i.test(hash)) return false;
+  const derived = await scrypt(password, Buffer.from(salt,"hex"), 64, { N: 16384, r: 8, p: 1, maxmem: 64*1024*1024 });
+  const expected = Buffer.from(hash,"hex");
+  return crypto.timingSafeEqual(derived, expected);
+}
+function rateLimit(req) {
+  const ip = String(req.headers["x-forwarded-for"] || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const entry = attempts.get(ip) || { count:0, until:now+15*60*1000 };
+  if (entry.until <= now) { entry.count=0; entry.until=now+15*60*1000; }
+  entry.count++;
+  attempts.set(ip, entry);
+  if (attempts.size > 5000) for (const [key,val] of attempts) if (val.until < now) attempts.delete(key);
+  return entry.count <= 8;
+}
+module.exports = { send, originAllowed, cookieOptions, verifySession, createSession, verifyPassword, rateLimit, MAX_AGE };
