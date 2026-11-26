@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#24160f">
+<title>دستیار هوشمند مدیر | DANA STORE</title>
+<link rel="icon" href="/assets/dana-store-logo.png" type="image/png">
+<style>
+:root{color-scheme:light;--ink:#24160f;--paper:#fffaf2;--gold:#c69a58;--line:#e9ddcc;--muted:#8b7764}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 10%,#e8d5b7 0,transparent 38%),linear-gradient(135deg,#f8f1e7,#efe1ca);font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);padding:24px}
+.wrap{width:min(900px,100%);margin:0 auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:10px 0 22px}.brand{display:flex;align-items:center;gap:12px;font-weight:900}.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.topbar a{color:#382317;font-size:13px;text-decoration:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 24px 70px #39241620}.eyebrow{font-size:11px;font-weight:800;color:#926b3e}.card h1{font-size:clamp(23px,4vw,32px);margin:8px 0}.intro{color:var(--muted);font-size:13px;line-height:2;margin:0 0 22px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.mode{border:1px solid var(--line);background:#fff;border-radius:13px;padding:12px 8px;font:700 13px Vazirmatn,Tahoma,sans-serif;color:var(--ink);cursor:pointer}.mode[aria-pressed="true"]{border:2px solid var(--gold);background:#f4e7d3}
+label{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}textarea{width:100%;min-height:150px;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;font:13px/2 Vazirmatn,Tahoma,sans-serif;color:var(--ink);outline:none}textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c69a5826}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.button{border:0;border-radius:12px;padding:12px 18px;background:var(--ink);color:#fff;font:700 13px Vazirmatn,Tahoma,sans-serif;cursor:pointer}.button.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}.button:disabled{opacity:.55;cursor:wait}
+.status{min-height:22px;margin:12px 0;color:var(--muted);font-size:12px}.result{display:none;margin-top:20px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:18px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}.result.visible{display:block}.hint{margin-top:20px;padding:13px 15px;border-right:3px solid var(--gold);background:#f6eddf;color:#705a45;font-size:11px;line-height:2}
+@media(max-width:560px){body{padding:14px}.topbar{align-items:flex-start}.modes{grid-template-columns:1fr}.mode{text-align:right}.actions .button{flex:1}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <div class="brand"><img src="/assets/dana-store-logo.png" alt="DANA STORE"><div>DANA STORE<small>AI Workspace · پنل خصوصی مدیر</small></div></div>
+    <a href="/admin.html">بازگشت به پنل ورود</a>
+  </div>
+  <section class="card">
+    <div class="eyebrow">DANA STORE · AI WORKSPACE</div>
+    <h1>دستیار هوشمند فروشگاه</h1>
+    <p class="intro">برای بازاریابی، پاسخ‌گویی فروش، پیشنهاد محصول و مدیریت عملیات فروشگاه از این بخش استفاده کنید. خروجی‌ها پیش‌نویس هستند و پیش از انتشار یا ارسال باید بررسی شوند.</p>
+    <div class="modes" role="group" aria-label="نوع دستیار">
+      <button class="mode" type="button" data-mode="marketing" aria-pressed="true">بازاریابی و محتوا</button>
+      <button class="mode" type="button" data-mode="sales" aria-pressed="false">فروش و مشتری</button>
+      <button class="mode" type="button" data-mode="operations" aria-pressed="false">مدیریت عملیات</button>
+    </div>
+    <label for="prompt">درخواست شما</label>
+    <textarea id="prompt" maxlength="3000" placeholder="مثلاً برای کاپوچینو بدون شکر، یک سناریوی ریلز ۱۵ ثانیه‌ای و پنج استوری طراحی کن."></textarea>
+    <div class="actions">
+      <button class="button" id="run" type="button">تولید پاسخ</button>
+      <button class="button secondary" id="copy" type="button" disabled>کپی خروجی</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <div class="hint">اطلاعات قیمت، موجودی، سفارش‌ها و آمار فروش به‌صورت زنده به سیستم متصل نیست. این دستیار فقط از کاتالوگ تأییدشده و داده‌هایی که خودتان در درخواست وارد می‌کنید استفاده می‌کند. پرداخت آنلاین و مدیریت موجودی در این نسخه وجود ندارد.</div>
+  </section>
+</main>
+<script defer src="/assets/ai-admin.js"></script>
+</body>
+</html>
