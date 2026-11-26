@@ -1,31 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url>
-    <loc>https://dana-store.vercel.app/</loc>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/pure-black-poster.webp</image:loc>
-      <image:title>پوستر قهوه Good Day Pure Black</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/original-3in1-poster.webp</image:loc>
-      <image:title>پوستر قهوه Good Day Original سه در یک</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/strong-italiano-poster.webp</image:loc>
-      <image:title>پوستر کاپوچینو Good Day Strong Italiano</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/no-added-sugar-poster.webp</image:loc>
-      <image:title>پوستر کاپوچینو Good Day بدون شکر افزوده</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/cappuccino-classic-poster.webp</image:loc>
-      <image:title>پوستر کاپوچینو Good Day کلاسیک</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://dana-store.vercel.app/assets/latte-poster.webp</image:loc>
-      <image:title>پوستر قهوه Good Day Latte</image:title>
-    </image:image>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+ <url><loc>https://dana-store.vercel.app/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/pure-black-poster.webp</image:loc><image:title>پیور بلک Good Day</image:title></image:image><image:image><image:loc>https://dana-store.vercel.app/assets/original-3in1-poster.webp</image:loc><image:title>اورجینال ۳ در ۱ Good Day</image:title></image:image><image:image><image:loc>https://dana-store.vercel.app/assets/strong-italiano-poster.webp</image:loc><image:title>کاپوچینو استرانگ ایتالیانو Good Day</image:title></image:image><image:image><image:loc>https://dana-store.vercel.app/assets/no-added-sugar-poster.webp</image:loc><image:title>کاپوچینو بدون شکر افزوده Good Day</image:title></image:image><image:image><image:loc>https://dana-store.vercel.app/assets/cappuccino-classic-poster.webp</image:loc><image:title>کاپوچینو کلاسیک Good Day</image:title></image:image><image:image><image:loc>https://dana-store.vercel.app/assets/latte-poster.webp</image:loc><image:title>لاته Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/pure-black/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/pure-black-poster.webp</image:loc><image:title>پیور بلک Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/original-3-in-1/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/original-3in1-poster.webp</image:loc><image:title>اورجینال ۳ در ۱ Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/cappuccino-strong-italiano/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/strong-italiano-poster.webp</image:loc><image:title>کاپوچینو استرانگ ایتالیانو Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/cappuccino-no-added-sugar/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/no-added-sugar-poster.webp</image:loc><image:title>کاپوچینو بدون شکر افزوده Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/cappuccino-classic/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/cappuccino-classic-poster.webp</image:loc><image:title>کاپوچینو کلاسیک Good Day</image:title></image:image></url>
+ <url><loc>https://dana-store.vercel.app/products/latte/</loc><lastmod>2026-11-26</lastmod><image:image><image:loc>https://dana-store.vercel.app/assets/latte-poster.webp</image:loc><image:title>لاته Good Day</image:title></image:image></url>
 </urlset>
