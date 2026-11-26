@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - 'feature/**'
+      - 'fix/**'
   pull_request:
     branches:
       - main
@@ -20,4 +21,4 @@ jobs:
         with:
           node-version: '22'
       - name: Run AI service tests
-        run: node --test tests/ai-service.test.js
+        run: node --test tests/*.test.js
