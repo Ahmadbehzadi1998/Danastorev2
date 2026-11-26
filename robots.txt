@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/admin/
 
 Sitemap: https://dana-store.vercel.app/sitemap.xml
+Disallow: /ai-admin.html
