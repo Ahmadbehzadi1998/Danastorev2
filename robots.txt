@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
-Disallow: /api/admin/
+Disallow: /api/
+Disallow: /admin.html
+Disallow: /ai-admin.html
 
 Sitemap: https://dana-store.vercel.app/sitemap.xml
-Disallow: /ai-admin.html
