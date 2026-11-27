@@ -75,3 +75,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
  .actions{grid-template-columns:1fr}
  .relatedGrid{grid-template-columns:1fr 1fr}
 }
+
+
+/* Language switch and English LTR presentation */
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #c69a58;border-radius:999px;color:#e8c99a;font-size:13px;font-weight:700;white-space:nowrap}
+.languageSwitch:hover{background:#3a2a1d}
+html[lang="en"] body{direction:ltr;text-align:left;font-family:Inter,Arial,Tahoma,sans-serif}
+html[lang="en"] .navin,html[lang="en"] .navlinks{direction:ltr}
+html[lang="en"] .breadcrumb,html[lang="en"] .productInfo,html[lang="en"] .detailsSection,html[lang="en"] .related,html[lang="en"] .footer{text-align:left}
+html[lang="en"] .english{text-align:left;direction:ltr}
+html[lang="en"] .detailsSection ul{padding-left:22px;padding-right:0}
+html[lang="en"] .relatedGrid{direction:ltr}
+html[lang="en"] .faq summary{text-align:left}
+html[lang="en"] .languageSwitch{direction:rtl}
