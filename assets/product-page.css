@@ -75,3 +75,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
  .actions{grid-template-columns:1fr}
  .relatedGrid{grid-template-columns:1fr 1fr}
 }
+
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 12px;border:1px solid #806345;border-radius:999px;color:#f4e5d0;background:#33251a;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none}
+.languageSwitch:hover{background:#493422;border-color:var(--gold)}
