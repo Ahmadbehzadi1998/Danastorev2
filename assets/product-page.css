@@ -51,7 +51,7 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 .backTop{color:#e0bf8c;font-size:14px}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 @media(max-width:760px){
- .wrap{width:min(100% - 32px,620px)}
+ .wrap{width:min(calc(100% - 32px),620px)}
  .productGrid{display:flex;flex-direction:column;gap:22px}
  .poster{order:0;width:100%;max-width:480px}
  .productInfo{order:1}
