@@ -77,7 +77,7 @@ test('robots excludes private API and admin routes',()=>{
 test('language switch accessible names include their visible text labels',()=>{
  for(const file of ['index.html','en/index.html',...products.flatMap(([slug])=>[`products/${slug}/index.html`,`en/products/${slug}/index.html`])]){
   const html=read(file);
-  const links=[...html.matchAll(/<a([^>]*class="[^"]*languageSwitch[^"]*"[^>]*)>([^<]*)<\\/a>/gi)];
+  const links=[...html.matchAll(/<a([^>]*class="[^"]*languageSwitch[^"]*"[^>]*)>([^<]*)<\/a>/gi)];
   assert.ok(links.length>=1,`missing language switch in ${file}`);
   for(const link of links){
    const label=(link[1].match(/aria-label="([^"]*)"/i)||[])[1]||'';
