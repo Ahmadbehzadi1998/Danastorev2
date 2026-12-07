@@ -62,6 +62,17 @@ test('homepage metadata and English Latte title meet editorial limits',()=>{
  const title=(latte.match(/<title>([^<]+)<\/title>/i)||[])[1]||'';
  assert.ok(title.length>=30 && title.length<=60);
 });
+test('accessible names on homepage links start with their visible labels',()=>{
+ for(const file of ['index.html','en/index.html']){
+  const html=read(file);
+  const links=[...html.matchAll(/<(a|button)\b([^>]*\baria-label="([^"]*)"[^>]*)>([\s\\S]*?)<\/\\1>/gi)];
+  for(const link of links){
+   const visible=stripHtml(link[4]).trim().replace(/\s+/g,' ');
+   const accessible=link[3].trim();
+   assert.ok(!visible || accessible.startsWith(visible),`accessible name does not start with visible label in ${file}: ${visible} / ${accessible}`);
+  }
+ }
+});
 test('sitemap timestamps reflect the December 8 2026 page updates',()=>{
  const sitemap=read('sitemap.xml');
  assert.equal((sitemap.match(/<lastmod>2026-12-08<\/lastmod>/g)||[]).length,14);
