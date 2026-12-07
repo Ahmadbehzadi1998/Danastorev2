@@ -55,7 +55,7 @@ test('homepage links each product and has useful nationwide delivery content',()
 test('Persian and English homepage structured data describes nationwide service',()=>{
  for(const [file,pattern] of [['index.html',/سراسر ایران/],['en/index.html',/nationwide delivery across Iran/i]]){
   const html=read(file);
-  const block=(html.match(/<script type="application\\/ld\+json">([\s\S]*?)<\/script>/i)||[])[1];
+  const block=(html.match(/<script type="application[^"]+">([\\s\\S]*?)<\\/script>/i)||[])[1];
   assert.ok(block,`missing homepage structured data in ${file}`);
   const graph=JSON.parse(block)['@graph'];
   const store=graph.find(x=>x['@type']==='Store');
