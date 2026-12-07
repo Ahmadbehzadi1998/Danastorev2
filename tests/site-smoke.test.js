@@ -74,6 +74,18 @@ test('robots excludes private API and admin routes',()=>{
  assert.match(robots,/Disallow: \/admin\.html/);
  assert.match(robots,/Disallow: \/ai-admin\.html/);
 });
+test('language switch accessible names include their visible text labels',()=>{
+ for(const file of ['index.html','en/index.html',...products.flatMap(([slug])=>[`products/${slug}/index.html`,`en/products/${slug}/index.html`])]){
+  const html=read(file);
+  const links=[...html.matchAll(/<a([^>]*class="[^"]*languageSwitch[^"]*"[^>]*)>([^<]*)<\\/a>/gi)];
+  assert.ok(links.length>=1,`missing language switch in ${file}`);
+  for(const link of links){
+   const label=(link[1].match(/aria-label="([^"]*)"/i)||[])[1]||'';
+   const visible=link[2].trim();
+   assert.ok(label.includes(visible),`accessible name does not include visible text in ${file}`);
+  }
+ }
+});
 test('custom 404 is branded, noindex and links back to the catalogue',()=>{
  const page=read('404.html');
  assert.match(page,/<meta name="robots" content="noindex,follow">/);
