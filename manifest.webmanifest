@@ -1,4 +1,5 @@
 {
+  "id": "/",
   "name": "DANA STORE",
   "short_name": "DANA",
   "lang": "fa",
@@ -6,7 +7,24 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
   "background_color": "#17120e",
   "theme_color": "#17120e",
-  "description": "فروشگاه آنلاین قهوه‌های Good Day در آبادان"
+  "description": "فروشگاه آنلاین قهوه‌های Good Day با خدمات‌رسانی به سراسر ایران",
+  "categories": ["shopping", "food"],
+  "icons": [
+    {
+      "src": "/assets/dana-store-logo.png",
+      "sizes": "907x914",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/dana-store-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
