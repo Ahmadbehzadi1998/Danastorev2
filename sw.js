@@ -1,4 +1,4 @@
-const CACHE_NAME="dana-store-v8-pwa-nationwide";
+const CACHE_NAME="dana-store-v9-pwa-installability";
 const CORE=["/","/en/","/manifest.webmanifest","/assets/dana-store-logo.png","/assets/dana-store-icon.svg","/assets/product-page.css?v=20261127-ui","/assets/english.css?v=20261127-en","/products/pure-black/","/en/products/pure-black/","/products/original-3-in-1/","/en/products/original-3-in-1/","/products/cappuccino-strong-italiano/","/en/products/cappuccino-strong-italiano/","/products/cappuccino-no-added-sugar/","/en/products/cappuccino-no-added-sugar/","/products/cappuccino-classic/","/en/products/cappuccino-classic/","/products/latte/","/en/products/latte/"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("dana-store-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
