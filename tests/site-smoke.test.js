@@ -52,6 +52,27 @@ test('homepage links each product and has useful nationwide delivery content',()
   assert.ok(words>=600,`${file} content remains thin (${words} words)`);
  }
 });
+test('Persian and English homepage structured data describes nationwide service',()=>{
+ const cases=[
+  {file:'index.html',store:/سراسر ایران/,name:/سراسر ایران/,description:/سراسر ایران/},
+  {file:'en/index.html',store:/nationwide delivery across Iran/i,name:/Good Day Coffee Delivery Across Iran/i,description:/nationwide delivery across Iran/i}
+ ];
+ for(const item of cases){
+  const html=read(item.file);
+  const tag='<script type="application/ld+json">';
+  const tagStart=html.indexOf(tag);
+  const contentStart=tagStart<0?-1:tagStart+tag.length;
+  const contentEnd=contentStart<0?-1:html.indexOf('</script>',contentStart);
+  assert.ok(tagStart>=0 && contentEnd>contentStart,`missing homepage structured data in ${item.file}`);
+  const graph=JSON.parse(html.slice(contentStart,contentEnd))['@graph'];
+  const store=graph.find(x=>x['@type']==='Store');
+  const page=graph.find(x=>x['@type']==='WebPage');
+  assert.match(store.description,item.store);
+  assert.match(page.name,item.name);
+  assert.match(page.description,item.description);
+  assert.equal(store.areaServed.name,'Iran');
+ }
+});
 test('homepage metadata and English Latte title meet editorial limits',()=>{
  for(const file of ['index.html','en/index.html']){
   const html=read(file);
