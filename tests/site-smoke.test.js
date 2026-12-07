@@ -52,6 +52,20 @@ test('homepage links each product and has useful nationwide delivery content',()
   assert.ok(words>=600,`${file} content remains thin (${words} words)`);
  }
 });
+test('Persian and English homepage structured data describes nationwide service',()=>{
+ for(const [file,pattern] of [['index.html',/سراسر ایران/],['en/index.html',/nationwide delivery across Iran/i]]){
+  const html=read(file);
+  const block=(html.match(/<script type="application\\/ld\+json">([\s\S]*?)<\/script>/i)||[])[1];
+  assert.ok(block,`missing homepage structured data in ${file}`);
+  const graph=JSON.parse(block)['@graph'];
+  const store=graph.find(x=>x['@type']==='Store');
+  const page=graph.find(x=>x['@type']==='WebPage');
+  assert.match(store.description,pattern);
+  assert.match(page.name,pattern);
+  assert.match(page.description,pattern);
+  assert.equal(store.areaServed.name,'Iran');
+ }
+});
 test('homepage metadata and English Latte title meet editorial limits',()=>{
  for(const file of ['index.html','en/index.html']){
   const html=read(file);
