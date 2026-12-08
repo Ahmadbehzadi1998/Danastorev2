@@ -79,3 +79,40 @@ test('AI rate limiter fails closed when only one Upstash credential is configure
   if(previousToken===undefined)delete process.env.UPSTASH_REDIS_REST_TOKEN;else process.env.UPSTASH_REDIS_REST_TOKEN=previousToken;
  }
 });
+
+test('admin rate limiter accepts Vercel Marketplace KV environment variables',async()=>{
+ const previous={upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN,fetch:global.fetch};
+ delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ process.env.KV_REST_API_URL='https://example.upstash.io';
+ process.env.KV_REST_API_TOKEN='test-token';
+ global.fetch=async(url)=>({ok:true,json:async()=>[{result:1},{result:1}]});
+ try{
+  const result=await auth.rateLimit({headers:{'x-forwarded-for':'203.0.113.12'}});
+  assert.equal(result,true);
+ }finally{
+  if(previous.upUrl===undefined)delete process.env.UPSTASH_REDIS_REST_URL;else process.env.UPSTASH_REDIS_REST_URL=previous.upUrl;
+  if(previous.upToken===undefined)delete process.env.UPSTASH_REDIS_REST_TOKEN;else process.env.UPSTASH_REDIS_REST_TOKEN=previous.upToken;
+  if(previous.kvUrl===undefined)delete process.env.KV_REST_API_URL;else process.env.KV_REST_API_URL=previous.kvUrl;
+  if(previous.kvToken===undefined)delete process.env.KV_REST_API_TOKEN;else process.env.KV_REST_API_TOKEN=previous.kvToken;
+  global.fetch=previous.fetch;
+ }
+});
+
+test('AI rate limiter accepts Vercel Marketplace KV environment variables',async()=>{
+ const previous={upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN,fetch:global.fetch};
+ delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ process.env.KV_REST_API_URL='https://example.upstash.io';
+ process.env.KV_REST_API_TOKEN='test-token';
+ global.fetch=async(url)=>({ok:true,json:async()=>[{result:1},{result:1}]});
+ try{
+  const {rateLimit}=require('../lib/ai-rate-limit');
+  const result=await rateLimit({headers:{'x-forwarded-for':'203.0.113.13'}},'customer',20,300);
+  assert.equal(result,true);
+ }finally{
+  if(previous.upUrl===undefined)delete process.env.UPSTASH_REDIS_REST_URL;else process.env.UPSTASH_REDIS_REST_URL=previous.upUrl;
+  if(previous.upToken===undefined)delete process.env.UPSTASH_REDIS_REST_TOKEN;else process.env.UPSTASH_REDIS_REST_TOKEN=previous.upToken;
+  if(previous.kvUrl===undefined)delete process.env.KV_REST_API_URL;else process.env.KV_REST_API_URL=previous.kvUrl;
+  if(previous.kvToken===undefined)delete process.env.KV_REST_API_TOKEN;else process.env.KV_REST_API_TOKEN=previous.kvToken;
+  global.fetch=previous.fetch;
+ }
+});
