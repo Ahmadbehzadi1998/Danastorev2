@@ -3,8 +3,10 @@
 // Privacy-preserving interaction instrumentation for DANA STORE.
 // Page views are collected by Vercel Web Analytics once the feature is enabled
 // in the Vercel project dashboard and its script is served by the project.
-// Custom events are sent only when the Vercel analytics client is present.
+// Custom events are queued until the Vercel Analytics script initializes.
 (function () {
+  // Vercel's plain-HTML integration consumes this queue when its script loads.
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   if (window.__danaAnalyticsBound) return;
   window.__danaAnalyticsBound = true;
 
