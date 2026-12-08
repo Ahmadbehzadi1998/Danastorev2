@@ -50,3 +50,32 @@ test('admin password verification refuses an invalid hash format',async()=>{
  try{assert.equal(await auth.verifyPassword('not-a-real-password'),false);}
  finally{if(previous===undefined)delete process.env.ADMIN_PASSWORD_HASH;else process.env.ADMIN_PASSWORD_HASH=previous;}
 });
+
+test('admin rate limiter fails closed when only one Upstash credential is configured',async()=>{
+ const previousUrl=process.env.UPSTASH_REDIS_REST_URL;
+ const previousToken=process.env.UPSTASH_REDIS_REST_TOKEN;
+ process.env.UPSTASH_REDIS_REST_URL='https://example.upstash.io';
+ delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ try{
+  const result=await auth.rateLimit({headers:{'x-forwarded-for':'203.0.113.10'}});
+  assert.equal(result,'unavailable');
+ }finally{
+  if(previousUrl===undefined)delete process.env.UPSTASH_REDIS_REST_URL;else process.env.UPSTASH_REDIS_REST_URL=previousUrl;
+  if(previousToken===undefined)delete process.env.UPSTASH_REDIS_REST_TOKEN;else process.env.UPSTASH_REDIS_REST_TOKEN=previousToken;
+ }
+});
+
+test('AI rate limiter fails closed when only one Upstash credential is configured',async()=>{
+ const previousUrl=process.env.UPSTASH_REDIS_REST_URL;
+ const previousToken=process.env.UPSTASH_REDIS_REST_TOKEN;
+ delete process.env.UPSTASH_REDIS_REST_URL;
+ process.env.UPSTASH_REDIS_REST_TOKEN='test-token-not-a-real-secret';
+ try{
+  const {rateLimit}=require('../lib/ai-rate-limit');
+  const result=await rateLimit({headers:{'x-forwarded-for':'203.0.113.11'}},'customer',20,300);
+  assert.equal(result,'unavailable');
+ }finally{
+  if(previousUrl===undefined)delete process.env.UPSTASH_REDIS_REST_URL;else process.env.UPSTASH_REDIS_REST_URL=previousUrl;
+  if(previousToken===undefined)delete process.env.UPSTASH_REDIS_REST_TOKEN;else process.env.UPSTASH_REDIS_REST_TOKEN=previousToken;
+ }
+});
