@@ -154,6 +154,43 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 .languageSwitch:hover{background:#493422;border-color:#c69a58}
 @media(max-width:420px){.actions .languageSwitch{padding:8px 10px;font-size:11px;min-height:36px}}
 
+
+/* Mobile refinement: readable product cards, compact content rhythm */
+@media(max-width:700px){
+  body{font-size:16px}
+  .hero{padding:32px 0 28px}
+  .hero p{font-size:15px;line-height:2}
+  .order{padding:30px 0 34px}
+  .sectionHead{margin-bottom:16px}
+  .sectionHead p{font-size:14px;line-height:1.9}
+  .posterOrderGrid{gap:12px 10px;margin:16px 0 20px}
+  .posterOrderCard{padding:8px}
+  .posterOrderCard>img{border-radius:10px}
+  .posterOrderCard>div{padding:10px 4px 4px}
+  .posterOrderCard b{font-size:14px;min-height:48px;line-height:1.85}
+  .posterOrderCard small{font-size:10.5px;min-height:26px;margin:3px 0 8px}
+  .posterOrderCard .productMessageActions .contactLink{font-size:11.5px;min-height:44px}
+  .productDetailsLink{font-size:12px;min-height:42px}
+  .orderNote{gap:10px;padding:13px}
+  .seoContent{padding:30px 0 28px}
+  .seoSectionHead{margin-bottom:14px}
+  .seoSectionHead h2{font-size:23px;line-height:1.65}
+  .seoSectionHead p{font-size:14px;line-height:2}
+  .orderSteps{margin:14px 0 20px;gap:8px}
+  .orderStep{padding:12px 13px}
+  .orderStep strong{font-size:14px}
+  .orderStep small{font-size:13px;line-height:1.85}
+  .seoFaqList{padding-top:17px}
+  .seoFaq{padding:12px 0}
+  .seoFaq summary{font-size:14px}
+  .seoFaq p{font-size:13.5px;line-height:2}
+}
+@media(max-width:380px){
+  .posterOrderCard b{font-size:13px}
+  .posterOrderCard .productMessageActions .contactLink{font-size:10.5px}
+  .wrap{width:calc(100% - 24px)}
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
@@ -177,7 +214,7 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
       <div>
         <div class="eyebrow">DANA STORE · ABADAN</div>
         <h2 id="store-info-heading">خرید قهوهٔ Good Day با ارسال به سراسر ایران</h2>
-        <p>DANA STORE شش محصول Good Day را با صفحهٔ اختصاصی و امکان سفارش مستقیم معرفی می‌کند؛ فروشگاه در آبادان مستقر است و به سراسر ایران ارسال دارد.</p>
+        <p>DANA STORE شش محصول Good Day را با صفحهٔ اختصاصی معرفی می‌کند. فروشگاه در آبادان مستقر است و سفارش از سراسر ایران را از طریق واتساپ و اینستاگرام هماهنگ می‌کند. قیمت، موجودی، هزینه و زمان ارسال پیش از نهایی‌کردن سفارش تأیید می‌شوند.</p>
       </div>
     </div>
 
@@ -193,10 +230,11 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
       <details class="seoFaq"><summary>قیمت و موجودی محصولات چطور اعلام می‌شود؟</summary><p>قیمت ثابت و موجودی زنده در سایت نمایش داده نمی‌شود. برای اطلاع از قیمت روز و موجودی همان زمان، مستقیم پیام بده.</p></details>
       <details class="seoFaq"><summary>اطلاعات ترکیبات و بسته‌بندی را از کجا ببینم؟</summary><p>برچسب بسته‌بندی اصلی، مرجع مشخصات محصول است. اگر تصویر واضح نیست، از فروشگاه عکس خوانای بسته را بخواه.</p></details>
       <details class="seoFaq"><summary>برای تحویل سفارش در آبادان چه‌کار کنم؟</summary><p>DANA STORE در آبادان فعالیت می‌کند. محدوده، زمان و هزینهٔ احتمالی تحویل را پیش از نهایی‌کردن سفارش با فروشگاه هماهنگ کن.</p></details>
+      <details class="seoFaq"><summary>آیا از شهرهای دیگر ایران هم می‌توانم سفارش بدهم؟</summary><p>بله، سفارش از سراسر ایران قابل هماهنگی است. پیش از تأیید سفارش، مقصد، روش ارسال، هزینه و زمان تقریبی را از فروشگاه استعلام کن.</p></details>
     </div>
   </div>
 </section>
-<section class="seoContent" aria-labelledby="nationwide-guide-heading"><div class="wrap"><div class="sectionHead"><div><div class="eyebrow">DANA STORE · NATIONWIDE SERVICE</div><h2 id="nationwide-guide-heading">راهنمای خرید قهوهٔ Good Day با ارسال به سراسر ایران</h2><p>فروشگاه DANA STORE در آبادان مستقر است و سفارش‌ها را از طریق ارتباط مستقیم هماهنگ می‌کند.</p></div></div><div class="orderSteps"><div class="orderStep"><span>۰۱</span><strong>مدل محصول را انتخاب کنید</strong><small>از میان پیور بلک، اورجینال ۳ در ۱، کاپوچینو استرانگ ایتالیانو، کاپوچینو بدون شکر افزوده، کاپوچینو کلاسیک و لاته انتخاب کنید.</small></div><div class="orderStep"><span>۰۲</span><strong>قیمت و موجودی را بپرسید</strong><small>نام محصول و تعداد موردنظر را در واتساپ یا اینستاگرام بفرستید تا اطلاعات همان روز تأیید شود.</small></div><div class="orderStep"><span>۰۳</span><strong>روش دریافت را هماهنگ کنید</strong><small>مقصد ارسال، هزینه و زمان تقریبی را پیش از نهایی‌کردن سفارش با فروشگاه بررسی کنید.</small></div></div><div class="seoFaqList"><h3>نکات مهم پیش از سفارش</h3><details class="seoFaq"><summary>آیا امکان سفارش از شهرهای خارج از آبادان وجود دارد؟</summary><p>بله. خدمات‌رسانی DANA STORE برای سراسر ایران در نظر گرفته شده است. فروشگاه در آبادان مستقر است؛ برای مقصد، هزینه و زمان ارسال، پیش از تأیید نهایی با فروشگاه هماهنگ کنید.</p></details><details class="seoFaq"><summary>چطور قیمت روز و موجودی را بدانم؟</summary><p>قیمت ثابت و موجودی زنده در سایت نمایش داده نمی‌شود. نام دقیق محصول و تعداد درخواستی را از طریق واتساپ یا اینستاگرام ارسال کنید و پاسخ فروشگاه را برای همان روز ملاک قرار دهید.</p></details><details class="seoFaq"><summary>از کجا مشخصات ترکیبات و ارزش غذایی را بررسی کنم؟</summary><p>اطلاعات روی بسته‌بندی واقعی محصول مرجع اصلی است. برای بررسی ترکیبات، آلرژن‌ها، وزن خالص، تعداد بسته‌ها و روش آماده‌سازی، برچسب همان مدل را بخوانید یا تصویر خوانای آن را از فروشگاه بخواهید.</p></details><details class="seoFaq"><summary>آیا سفارش و پرداخت از داخل سایت انجام می‌شود؟</summary><p>خیر. در حال حاضر سایت کاتالوگ محصولات و راه ارتباط مستقیم است. سفارش از طریق پیام واتساپ یا اینستاگرام هماهنگ می‌شود و روش پرداخت و دریافت باید با فروشگاه تأیید شود.</p></details><details class="seoFaq"><summary>چطور محصول مناسب را انتخاب کنم؟</summary><p>نام مدل و نوع بسته‌بندی را با نیاز خود تطبیق دهید. اگر دربارهٔ میزان شیرینی، کافئین، طعم یا شیوهٔ آماده‌سازی سؤال دارید، برچسب محصول را بررسی کنید و برای توضیح بیشتر از فروشگاه بپرسید؛ این اطلاعات را نباید فقط از نام محصول حدس زد.</p></details></div></div></section>
+
 </main><footer class="footer" id="footer"><div class="wrap foot"><div><b>DANA STORE</b><br><small>آنلاین‌شاپ دانا · مجموعهٔ Good Day</small></div><div><a href="https://www.instagram.com/danastore.abadan/">@danastore.abadan</a><br><small>Abadan, Iran</small></div><small>© DANA STORE · ارسال به سراسر ایران · مستقر در آبادان</small></div></footer>
 
 <script defer src="/assets/analytics.js"></script><script defer src="/_vercel/insights/script.js"></script><script defer src="/assets/store.js"></script><script defer src="/assets/ai-assistant.js"></script></body></html>
