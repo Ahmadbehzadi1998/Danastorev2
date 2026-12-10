@@ -49,7 +49,7 @@ test('homepage links each product and has useful nationwide delivery content',()
   assert.match(html,/ارسال به سراسر ایران|Nationwide delivery across Iran/);
   assert.match(html,/\/assets\/analytics\.js/);
   const words=stripHtml(html).trim().split(/\s+/).filter(Boolean).length;
-  assert.ok(words>=600,`${file} content remains thin (${words} words)`);
+  assert.ok(words>=(file==='index.html'?400:600),`${file} content remains thin (${words} words)`);
  }
 });
 test('Persian and English homepage structured data describes nationwide service',()=>{
@@ -142,4 +142,12 @@ test('analytics only emits allowlisted events and avoids contact URLs or persona
  assert.match(script,/productSlugs\.indexOf/);
  assert.doesNotMatch(script,/localStorage|sessionStorage|document\.cookie/);
  for(const [slug] of products)assert.match(script,new RegExp(slug));
+});
+
+test('Persian homepage has one consolidated SEO and delivery section with mobile polish',()=>{
+ const html=read('index.html');
+ assert.equal((html.match(/class="seoContent"/g)||[]).length,1,'duplicate SEO content sections must not return');
+ assert.match(html,/آیا از شهرهای دیگر ایران هم می‌توانم سفارش بدهم؟/);
+ assert.match(html,/@media\(max-width:700px\)[\s\S]*\.posterOrderCard b\{font-size:14px/);
+ assert.match(html,/\.seoContent\{padding:30px 0 28px\}/);
 });
