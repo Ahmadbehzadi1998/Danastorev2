@@ -143,3 +143,11 @@ test('analytics only emits allowlisted events and avoids contact URLs or persona
  assert.doesNotMatch(script,/localStorage|sessionStorage|document\.cookie/);
  for(const [slug] of products)assert.match(script,new RegExp(slug));
 });
+
+test('Persian homepage has one consolidated SEO and delivery section with mobile polish',()=>{
+ const html=read('index.html');
+ assert.equal((html.match(/class="seoContent"/g)||[]).length,1,'duplicate SEO content sections must not return');
+ assert.match(html,/آیا از شهرهای دیگر ایران هم می‌توانم سفارش بدهم؟/);
+ assert.match(html,/@media\(max-width:700px\)[\s\S]*\.posterOrderCard b\{font-size:14px/);
+ assert.match(html,/\.seoContent\{padding:30px 0 28px\}/);
+});
