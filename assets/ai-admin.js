@@ -12,9 +12,18 @@
     try {
       const response = await fetch('/api/admin/session', { credentials: 'same-origin', cache: 'no-store' });
       const data = await response.json();
-      if (!response.ok || !data.authenticated) window.location.replace('/admin.html');
+      if (!response.ok || !data.authenticated) {
+        window.location.replace('/admin.html');
+        return;
+      }
+      const capabilityResponse = await fetch('/api/ai/status', { credentials: 'same-origin', cache: 'no-store' });
+      const capability = await capabilityResponse.json();
+      if (!capabilityResponse.ok || capability.adminAssistant !== 'nvidia_nim') {
+        run.disabled = true;
+        status.textContent = 'اتصال مدل هوش مصنوعی مدیر هنوز در Vercel پیکربندی نشده است. راهنمای OPERATIONS-SETUP.md را ببینید؛ بخش راهنمای کاتالوگ مشتری فعال است.';
+      }
     } catch {
-      status.textContent = 'بررسی نشست مدیر انجام نشد؛ دوباره صفحه را باز کنید.';
+      status.textContent = 'بررسی نشست یا وضعیت سرویس انجام نشد؛ دوباره صفحه را باز کنید.';
     }
   }
   checkSession();
