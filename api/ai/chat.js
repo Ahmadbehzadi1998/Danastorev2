@@ -2,7 +2,7 @@
 
 const { send, originAllowed } = require('../../lib/admin-auth');
 const { rateLimit } = require('../../lib/ai-rate-limit');
-const { validateCustomerPayload, buildCustomerMessages, requestNimCompletion } = require('../../lib/ai-service');
+const { validateCustomerPayload, buildCustomerMessages, buildCustomerFallbackAnswer, requestNimCompletion } = require('../../lib/ai-service');
 
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -27,7 +27,7 @@ module.exports = async function handler(req, res) {
     const answer = await requestNimCompletion(buildCustomerMessages(validated.value), { maxTokens: 420 });
     return send(res, 200, { ok: true, answer });
   } catch (error) {
-    if (error && error.code === 'AI_NOT_CONFIGURED') return send(res, 503, { ok: false, error: 'ai_not_configured' });
+    if (error && error.code === 'AI_NOT_CONFIGURED') return send(res, 200, { ok: true, answer: buildCustomerFallbackAnswer(validated.value), mode: 'catalog_fallback' });
     if (error && error.code === 'AI_TIMEOUT') return send(res, 504, { ok: false, error: 'ai_timeout' });
     if (error && error.code === 'AI_UPSTREAM_BUSY') return send(res, 503, { ok: false, error: 'ai_temporarily_busy' });
     console.error('[dana-ai] customer inference failed', error && error.code ? error.code : 'unknown');
