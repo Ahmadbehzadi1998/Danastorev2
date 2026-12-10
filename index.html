@@ -191,6 +191,33 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
   .wrap{width:calc(100% - 24px)}
 }
 
+
+/* Consistent product order-box sizing across the complete grid */
+.posterOrderGrid{align-items:stretch;grid-auto-rows:1fr}
+.posterOrderCard{display:flex;flex-direction:column;align-self:stretch;height:100%;min-width:0}
+.posterOrderCard>img{display:block;flex:0 0 auto;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.posterOrderCard>div{display:flex;flex:1 1 auto;flex-direction:column;min-width:0;padding:12px 5px 5px}
+.posterOrderCard b{display:flex;align-items:center;justify-content:center;min-height:58px;max-height:58px;overflow:hidden;line-height:1.75}
+.posterOrderCard small{display:flex;align-items:center;justify-content:center;min-height:38px;max-height:38px;overflow:hidden;line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.posterOrderCard .productMessageActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:auto;padding-top:10px;width:100%}
+.posterOrderCard .productMessageActions .contactLink{min-width:0;min-height:44px;box-sizing:border-box}
+.posterOrderCard .productDetailsLink{width:100%;min-height:44px;max-width:none;box-sizing:border-box;margin:8px 0 0;white-space:normal}
+@media(max-width:700px){
+ .posterOrderGrid{align-items:stretch;grid-auto-rows:1fr;gap:12px 10px}
+ .posterOrderCard{height:100%;padding:8px}
+ .posterOrderCard>img{width:100%;aspect-ratio:3/4;object-fit:contain}
+ .posterOrderCard>div{flex:1;padding:10px 3px 4px}
+ .posterOrderCard b{min-height:58px;max-height:58px;font-size:13.5px}
+ .posterOrderCard small{min-height:38px;max-height:38px;font-size:10px;margin:2px 0 8px}
+ .posterOrderCard .productMessageActions{gap:6px}
+ .posterOrderCard .productMessageActions .contactLink{min-height:42px;font-size:11px;padding:8px 3px}
+ .posterOrderCard .productDetailsLink{width:100%;min-height:42px;margin-top:7px;padding:8px 5px;font-size:11px}
+}
+@media(max-width:380px){
+ .posterOrderCard b{font-size:12.5px}
+ .posterOrderCard .productMessageActions .contactLink{font-size:10px}
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
