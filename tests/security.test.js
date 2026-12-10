@@ -140,3 +140,50 @@ test('AI rate limiter fails closed in production when Redis is not configured',a
   for(const [key,value] of Object.entries({NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
  }
 });
+
+
+test('AI Redis limiter keeps a fixed window and ignores spoofed left-most forwarded IPs', async () => {
+ const previous={upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN,fetch:global.fetch};
+ process.env.UPSTASH_REDIS_REST_URL='https://example.upstash.io';
+ process.env.UPSTASH_REDIS_REST_TOKEN='test-token';
+ delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+ const requests=[];
+ let count=0;
+ global.fetch=async(url,options)=>{
+   requests.push(JSON.parse(options.body));
+   count++;
+   return {ok:true,json:async()=>[{result:count},{result:count===1?1:0}]};
+ };
+ try {
+   const {rateLimit}=require('../lib/ai-rate-limit');
+   assert.equal(await rateLimit({headers:{'x-forwarded-for':'198.51.100.10, 203.0.113.44'}},'customer',20,300),true);
+   assert.equal(await rateLimit({headers:{'x-forwarded-for':'192.0.2.99, 203.0.113.44'}},'customer',20,300),true);
+   assert.equal(requests[0][1][3],'NX');
+   assert.equal(requests[0][0][1],requests[1][0][1]);
+ } finally {
+   for(const [key,value] of Object.entries({UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
+   global.fetch=previous.fetch;
+ }
+});
+
+test('admin Redis limiter uses expiry NX so repeated logins do not reset the window', async () => {
+ const previous={upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN,fetch:global.fetch};
+ process.env.UPSTASH_REDIS_REST_URL='https://example.upstash.io';
+ process.env.UPSTASH_REDIS_REST_TOKEN='test-token';
+ delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+ let count=0;
+ let command;
+ global.fetch=async(url,options)=>{
+   command=JSON.parse(options.body);
+   count++;
+   return {ok:true,json:async()=>[{result:count},{result:count===1?1:0}]};
+ };
+ try {
+   assert.equal(await auth.rateLimit({headers:{'x-real-ip':'203.0.113.55'}}),true);
+   assert.equal(await auth.rateLimit({headers:{'x-real-ip':'203.0.113.55'}}),true);
+   assert.equal(command[1][3],'NX');
+ } finally {
+   for(const [key,value] of Object.entries({UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
+   global.fetch=previous.fetch;
+ }
+});

@@ -24,6 +24,7 @@
   panel.id = 'dana-ai-panel';
   panel.hidden = true;
   panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-modal', 'false');
   panel.setAttribute('aria-label', 'دستیار هوشمند DANA STORE');
 
   const header = document.createElement('header');
@@ -76,15 +77,33 @@
     messages.appendChild(node);
     messages.scrollTop = messages.scrollHeight;
   }
+  let previousFocus = null;
   function setOpen(open) {
-    panel.hidden = !open;
-    launcher.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) input.focus();
+    if (open) {
+      previousFocus = document.activeElement;
+      panel.hidden = false;
+      launcher.setAttribute('aria-expanded', 'true');
+      input.focus();
+    } else {
+      panel.hidden = true;
+      launcher.setAttribute('aria-expanded', 'false');
+      if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+      else launcher.focus();
+    }
   }
   launcher.addEventListener('click', function () { setOpen(panel.hidden); });
   close.addEventListener('click', function () { setOpen(false); });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    if (panel.hidden) return;
+    if (event.key === 'Escape') { setOpen(false); return; }
+    if (event.key === 'Tab') {
+      const focusable = Array.from(panel.querySelectorAll('button:not([disabled]),input:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])'));
+      if (!focusable.length) { event.preventDefault(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
   });
 
   form.addEventListener('submit', async function (event) {
@@ -116,7 +135,9 @@
       }
       history.push({ role: 'assistant', content: data.answer });
       addMessage('assistant', data.answer);
-      status.textContent = 'برای قیمت روز و موجودی، تأیید نهایی با فروشگاه است.';
+      status.textContent = data.mode === 'catalog_fallback'
+        ? 'راهنمای کاتالوگ فعال است؛ برای پاسخ هوشمند کامل، اتصال مدل در حال تکمیل است.'
+        : 'برای قیمت روز و موجودی، تأیید نهایی با فروشگاه است.';
     } catch (error) {
       addMessage('assistant', error.message || 'ارتباط با سرویس برقرار نشد.');
       status.textContent = '';

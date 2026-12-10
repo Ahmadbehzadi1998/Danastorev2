@@ -7,6 +7,7 @@ const {
   validateCustomerPayload,
   validateAdminPayload,
   buildCustomerMessages,
+  buildCustomerFallbackAnswer,
   buildAdminMessages
 } = require('../lib/ai-service');
 
@@ -64,4 +65,16 @@ test('admin request remains in the user message, not the system instructions', (
   assert.equal(messages.length, 2);
   assert.equal(messages[1].role, 'user');
   assert.equal(messages[1].content, 'یک تقویم محتوایی بساز');
+});
+
+test('customer fallback answers only verified catalog, ordering, delivery and price facts', () => {
+  const price = buildCustomerFallbackAnswer({ message: 'قیمت کاپوچینو چنده؟' });
+  assert.match(price, /قیمت روز و موجودی/);
+  assert.match(price, /wa\.me\/989106008116/);
+  const product = buildCustomerFallbackAnswer({ message: 'کاپوچینو بدون شکر' });
+  assert.match(product, /۲۰ ساشه/);
+  const order = buildCustomerFallbackAnswer({ message: 'چطور سفارش بدهم؟' });
+  assert.match(order, /پرداخت آنلاین/);
+  const delivery = buildCustomerFallbackAnswer({ message: 'ارسال به تهران دارید؟' });
+  assert.match(delivery, /سراسر ایران/);
 });
