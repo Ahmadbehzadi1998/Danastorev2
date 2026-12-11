@@ -11,8 +11,8 @@ test('all product pages retain unique canonical metadata, one H1 and descriptive
   for (const slug of slugs) {
     for (const file of [`products/${slug}/index.html`, `en/products/${slug}/index.html`]) {
       const html = read(file);
-      assert.equal((html.match(/<h1\\b/gi) || []).length, 1, `${file} must have one H1`);
-      assert.match(html, /<link rel="canonical" href="https:\/\/dana-store\\.vercel\\.app\//);
+      assert.equal((html.match(/<h1\b/gi) || []).length, 1, `${file} must have one H1`);
+      assert.match(html, /<link rel="canonical" href="https:\/\/dana-store\.vercel\.app\//);
       assert.match(html, /<meta name="description" content="[^"]{40,}"/);
       assert.match(html, /<img[^>]+alt="[^"]{8,}"[^>]+width="900"[^>]+height="1200"/);
     }
