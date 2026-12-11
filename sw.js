@@ -1,4 +1,4 @@
-const CACHE_NAME="dana-store-v11-ai-fallback-security-hardening";
+const CACHE_NAME="dana-store-v12-danastore-brand-icon";
 const CORE=["/","/en/","/manifest.webmanifest","/404.html","/assets/dana-store-icon-192.svg","/assets/dana-store-icon-512.svg","/assets/dana-store-logo.png","/assets/product-page.css?v=20261127-ui","/assets/english.css?v=20261127-en","/products/pure-black/","/en/products/pure-black/","/products/original-3-in-1/","/en/products/original-3-in-1/","/products/cappuccino-strong-italiano/","/en/products/cappuccino-strong-italiano/","/products/cappuccino-no-added-sugar/","/en/products/cappuccino-no-added-sugar/","/products/cappuccino-classic/","/en/products/cappuccino-classic/","/products/latte/","/en/products/latte/"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("dana-store-")&&key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
