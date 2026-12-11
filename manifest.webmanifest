@@ -1,6 +1,6 @@
 {
-  "name": "DANA STORE",
-  "short_name": "DANA",
+  "name": "DanaStore",
+  "short_name": "DanaStore",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "/",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#17120e",
   "theme_color": "#17120e",
-  "description": "فروشگاه آنلاین قهوه‌های Good Day با خدمات‌رسانی به سراسر ایران",
+  "description": "DanaStore — فروشگاه آنلاین قهوه‌های Good Day با خدمات‌رسانی به سراسر ایران",
   "id": "/",
   "display_override": [
     "window-controls-overlay",
