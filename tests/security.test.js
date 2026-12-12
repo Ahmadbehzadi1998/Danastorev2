@@ -128,19 +128,18 @@ test('admin rate limiter falls back to per-instance throttling in production wit
  }
 });
 
-test('AI rate limiter fails closed in production when Redis is not configured',async()=>{
+test('AI rate limiter falls back to per-instance throttling in production without Redis',async()=>{
  const previous={nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
  process.env.NODE_ENV='production';
  delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
  delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
  try{
   const {rateLimit}=require('../lib/ai-rate-limit');
-  assert.equal(await rateLimit({headers:{'x-forwarded-for':'203.0.113.21'}},'customer',20,300),'unavailable');
+  assert.equal(await rateLimit({headers:{'x-forwarded-for':'203.0.113.21'}},'customer',20,300),true);
  }finally{
   for(const [key,value] of Object.entries({NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
  }
 });
-
 
 test('AI Redis limiter keeps a fixed window and ignores spoofed left-most forwarded IPs', async () => {
  const previous={upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN,fetch:global.fetch};
