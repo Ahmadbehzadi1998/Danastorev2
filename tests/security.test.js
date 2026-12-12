@@ -21,17 +21,17 @@ test('admin origin validation requires same HTTPS host',()=>{
  assert.equal(auth.originAllowed(req(undefined,'dana-store.vercel.app')),false);
 });
 
-test('admin session is signed, role-bound and expires',()=>{
+test('admin session is signed, role-bound and expires',async()=>{
  const previous=process.env.SESSION_SECRET;
  process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
  try{
   const token=auth.createSession();
   const req={headers:{cookie:'__Host-dana_admin='+token}};
-  const session=auth.verifySession(req);
+  const session=await auth.verifySession(req);
   assert.equal(session.role,'admin');
   assert.ok(session.exp>session.iat);
-  assert.equal(auth.verifySession({headers:{cookie:'__Host-dana_admin='+token+'tampered'}}),null);
-  assert.equal(auth.verifySession({headers:{}}),null);
+  assert.equal(await auth.verifySession({headers:{cookie:'__Host-dana_admin='+token+'tampered'}}),null);
+  assert.equal(await auth.verifySession({headers:{}}),null);
  }finally{
   if(previous===undefined)delete process.env.SESSION_SECRET;else process.env.SESSION_SECRET=previous;
  }
@@ -185,5 +185,40 @@ test('admin Redis limiter uses expiry NX so repeated logins do not reset the win
  } finally {
    for(const [key,value] of Object.entries({UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
    global.fetch=previous.fetch;
+ }
+});
+
+test('admin logout revokes a signed session immediately', async () => {
+ const previous={secret:process.env.SESSION_SECRET,nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
+ process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
+ process.env.NODE_ENV='test';
+ delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+ try {
+  const token=auth.createSession();
+  const req={headers:{cookie:'__Host-dana_admin='+token}};
+  assert.ok(await auth.verifySession(req));
+  assert.deepEqual(await auth.revokeSession(req),{ok:true,revoked:true});
+  assert.equal(await auth.verifySession(req),null);
+ } finally {
+  for(const [key,value] of Object.entries({SESSION_SECRET:previous.secret,NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})) {
+   if(value===undefined) delete process.env[key]; else process.env[key]=value;
+  }
+ }
+});
+
+test('production session verification fails closed when shared Redis is unavailable', async () => {
+ const previous={secret:process.env.SESSION_SECRET,nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
+ process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
+ process.env.NODE_ENV='production';
+ delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+ try {
+  const token=auth.createSession();
+  assert.equal(await auth.verifySession({headers:{cookie:'__Host-dana_admin='+token}}),null);
+ } finally {
+  for(const [key,value] of Object.entries({SESSION_SECRET:previous.secret,NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})) {
+   if(value===undefined) delete process.env[key]; else process.env[key]=value;
+  }
  }
 });
