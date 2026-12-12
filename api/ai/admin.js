@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (!originAllowed(req)) return send(res, 403, { ok: false, error: 'origin_rejected' });
 
   let session;
-  try { session = verifySession(req); } catch { session = null; }
+  try { session = await verifySession(req); } catch { session = null; }
   if (!session || session.role !== 'admin') return send(res, 401, { ok: false, error: 'admin_auth_required' });
 
   const validated = validateAdminPayload(req.body);
