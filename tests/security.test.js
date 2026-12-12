@@ -117,12 +117,12 @@ test('AI rate limiter accepts Vercel Marketplace KV environment variables',async
  }
 });
 
-test('admin rate limiter fails closed in production when Redis is not configured',async()=>{
+test('admin rate limiter falls back to per-instance throttling in production without Redis',async()=>{
  const previous={nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
  process.env.NODE_ENV='production';
  delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
  delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
- try{assert.equal(await auth.rateLimit({headers:{'x-forwarded-for':'203.0.113.20'}}),'unavailable');}
+ try{assert.equal(await auth.rateLimit({headers:{'x-forwarded-for':'203.0.113.20'}}),true);}
  finally{
   for(const [key,value] of Object.entries({NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})){if(value===undefined)delete process.env[key];else process.env[key]=value;}
  }
