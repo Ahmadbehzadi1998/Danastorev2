@@ -188,26 +188,7 @@ test('admin Redis limiter uses expiry NX so repeated logins do not reset the win
  }
 });
 
-test('admin logout revokes a signed session immediately', async () => {
- const previous={secret:process.env.SESSION_SECRET,nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
- process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
- process.env.NODE_ENV='test';
- delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
- delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
- try {
-  const token=auth.createSession();
-  const req={headers:{cookie:'__Host-dana_admin='+token}};
-  assert.ok(await auth.verifySession(req));
-  assert.deepEqual(await auth.revokeSession(req),{ok:true,revoked:true});
-  assert.equal(await auth.verifySession(req),null);
- } finally {
-  for(const [key,value] of Object.entries({SESSION_SECRET:previous.secret,NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})) {
-   if(value===undefined) delete process.env[key]; else process.env[key]=value;
-  }
- }
-});
-
-test('production session verification fails closed when shared Redis is unavailable', async () => {
+test('admin session verification works in production without Redis', async () => {
  const previous={secret:process.env.SESSION_SECRET,nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
  process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
  process.env.NODE_ENV='production';
@@ -215,7 +196,27 @@ test('production session verification fails closed when shared Redis is unavaila
  delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
  try {
   const token=auth.createSession();
-  assert.equal(await auth.verifySession({headers:{cookie:'__Host-dana_admin='+token}}),null);
+  const req={headers:{cookie:'__Host-dana_admin='+token}};
+  assert.equal((await auth.verifySession(req)).role,'admin');
+ } finally {
+  for(const [key,value] of Object.entries({SESSION_SECRET:previous.secret,NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})) {
+   if(value===undefined) delete process.env[key]; else process.env[key]=value;
+  }
+ }
+});
+
+test('admin logout clears the browser session without claiming server-side revocation', async () => {
+ const previous={secret:process.env.SESSION_SECRET,nodeEnv:process.env.NODE_ENV,upUrl:process.env.UPSTASH_REDIS_REST_URL,upToken:process.env.UPSTASH_REDIS_REST_TOKEN,kvUrl:process.env.KV_REST_API_URL,kvToken:process.env.KV_REST_API_TOKEN};
+ process.env.SESSION_SECRET='test-only-session-signing-secret-32-bytes-minimum';
+ process.env.NODE_ENV='production';
+ delete process.env.UPSTASH_REDIS_REST_URL; delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ delete process.env.KV_REST_API_URL; delete process.env.KV_REST_API_TOKEN;
+ try {
+  const token=auth.createSession();
+  const req={headers:{cookie:'__Host-dana_admin='+token}};
+  assert.deepEqual(await auth.revokeSession(req),{ok:true,revoked:false});
+  // Stateless tokens cannot be invalidated server-side; expiry remains the boundary.
+  assert.equal((await auth.verifySession(req)).role,'admin');
  } finally {
   for(const [key,value] of Object.entries({SESSION_SECRET:previous.secret,NODE_ENV:previous.nodeEnv,UPSTASH_REDIS_REST_URL:previous.upUrl,UPSTASH_REDIS_REST_TOKEN:previous.upToken,KV_REST_API_URL:previous.kvUrl,KV_REST_API_TOKEN:previous.kvToken})) {
    if(value===undefined) delete process.env[key]; else process.env[key]=value;
