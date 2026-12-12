@@ -1,0 +1,27 @@
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Platform and local tooling
+.vercel/
+.netlify/
+
+# Credentials, certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
+# Local credential/config files
+.npmrc
+.pypirc
+.aws/
+.ssh/
+credentials/
+secrets/
+service-account*.json
