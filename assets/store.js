@@ -4,7 +4,7 @@
 // No cart, checkout, payment, or inventory workflow is enabled.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (registration) { return registration.update(); }).catch(function () {});
   });
 }
 
