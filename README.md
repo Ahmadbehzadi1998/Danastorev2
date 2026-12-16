@@ -100,3 +100,12 @@ https://dana-store.vercel.app
 - احراز هویت مدیر به `ADMIN_PASSWORD_HASH` و `SESSION_SECRET` نیاز دارد. فقط هش scrypt را در Vercel نگه دارید و رمز را در GitHub یا کد قرار ندهید.
 - برای تحلیل ترافیک، Web Analytics باید از داشبورد Vercel برای همین پروژه فعال شود؛ اتصال فقط با تغییر سورس کامل نمی‌شود.
 - صفحات عمومی در Service Worker نسخه‌بندی‌شده cache می‌شوند؛ صفحه‌های مدیر و API هرگز cache نمی‌شوند.
+
+
+## PWA, local SEO and analytics maintenance (2026-12-16)
+
+- Service Worker cache version is bumped when the cache contract changes. Navigation uses network-first with cached fallback; static same-origin assets use stale-while-revalidate so returning visitors get a fast cached response while the browser refreshes it in the background.
+- The app requests a Service Worker update on page load with `updateViaCache: 'none'`. The worker excludes admin pages and API routes from caching.
+- Local business structured data identifies Abadan as the store's city and Iran as the nationwide service area. The customer-service contact point lists the existing store telephone and Persian/English support. No street address, opening hours, delivery fees or delivery times are fabricated.
+- Vercel Web Analytics page-view integration and the custom interaction queue are included in the static HTML. Enable Web Analytics in the Vercel project dashboard under Analytics, then deploy this branch to begin collecting page views. The interaction script tracks product views (including English product URLs), product-detail clicks, WhatsApp clicks, Instagram clicks, language switches and PWA install clicks. Availability of custom-event reporting depends on the Vercel plan.
+- Verify Analytics after deployment by checking for a successful request to `/_vercel/insights/view` in browser DevTools Network and confirming data appears in the Vercel Analytics dashboard.

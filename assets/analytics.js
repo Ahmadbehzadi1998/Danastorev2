@@ -20,7 +20,7 @@
   ];
 
   function currentProduct() {
-    var match = window.location.pathname.match(/\/products\/([a-z0-9-]+)\//);
+    var match = window.location.pathname.match(/\/(?:en\/)?products\/([a-z0-9-]+)\//);
     return match && productSlugs.indexOf(match[1]) !== -1 ? match[1] : undefined;
   }
 
