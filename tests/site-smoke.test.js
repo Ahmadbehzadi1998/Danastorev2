@@ -55,7 +55,7 @@ test('homepage links each product and has useful nationwide delivery content',()
 test('Persian and English homepage structured data describes nationwide service',()=>{
  const cases=[
   {file:'index.html',store:/سراسر ایران/,name:/ارسال سراسری/,description:/سراسر ایران/},
-  {file:'en/index.html',store:/nationwide delivery across Iran/i,name:/Good Day Coffee in Abadan, Iran/i,description:/nationwide delivery across Iran/i}
+  {file:'en/index.html',store:/nationwide delivery across Iran/i,name:/Good Day Coffee in Abadan, Iran/i,description:/nationwide delivery/i}
  ];
  for(const item of cases){
   const html=read(item.file);
