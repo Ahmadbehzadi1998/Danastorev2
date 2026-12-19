@@ -78,3 +78,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 
 .languageSwitch{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 12px;border:1px solid #806345;border-radius:999px;color:#f4e5d0;background:#33251a;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none}
 .languageSwitch:hover{background:#493422;border-color:var(--gold)}
+
+/* Mobile rendering performance: defer off-screen sections and reduce expensive effects. */
+@media (max-width: 800px) {
+  .detailsSection, .related, .faq { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .relatedGrid a:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
