@@ -55,7 +55,7 @@ test('homepage links each product and has useful nationwide delivery content',()
 test('Persian and English homepage structured data describes nationwide service',()=>{
  const cases=[
   {file:'index.html',store:/سراسر ایران/,name:/سراسر ایران/,description:/سراسر ایران/},
-  {file:'en/index.html',store:/nationwide delivery across Iran/i,name:/Good Day Coffee Delivery Across Iran/i,description:/nationwide delivery across Iran/i}
+  {file:'en/index.html',store:/nationwide delivery across Iran/i,name:/Good Day Coffee in Abadan, Iran/i,description:/nationwide delivery across Iran/i}
  ];
  for(const item of cases){
   const html=read(item.file);
@@ -94,9 +94,10 @@ test('accessible names on homepage links start with their visible labels',()=>{
   }
  }
 });
-test('sitemap timestamps reflect the December 8 2026 page updates',()=>{
+test('sitemap timestamps reflect the latest product and homepage updates',()=>{
  const sitemap=read('sitemap.xml');
- assert.equal((sitemap.match(/<lastmod>2026-12-08<\/lastmod>/g)||[]).length,14);
+ assert.equal((sitemap.match(/<lastmod>2026-12-19<\/lastmod>/g)||[]).length,12);
+ assert.equal((sitemap.match(/<lastmod>2026-12-16<\/lastmod>/g)||[]).length,2);
  assert.doesNotMatch(sitemap,/<lastmod>2026-11-27<\/lastmod>/);
  for(const [slug] of products)assert.ok(sitemap.includes(`/products/${slug}/`));
 });
@@ -127,7 +128,7 @@ test('custom 404 is branded, noindex and links back to the catalogue',()=>{
 });
 test('service worker is versioned for this release and never caches private endpoints',()=>{
  const sw=read('sw.js');
- assert.match(sw,/dana-store-v11-ai-fallback-security-hardening/);
+ assert.match(sw,/dana-store-v15-custom-app-icon/);
  assert.match(sw,/url\.pathname\.startsWith\("\/api\/"\)/);
  assert.ok(sw.includes('"\/admin.html"'));
  assert.ok(sw.includes('"\/ai-admin.html"'));

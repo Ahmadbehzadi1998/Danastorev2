@@ -52,6 +52,14 @@ Use these as topical clusters, not as keyword stuffing. Assign each product phra
 - Do not add Product Offer, AggregateOffer, rating or review schema unless the data is genuine, current and visible on the page.
 - FAQPage answers must exactly match visible page FAQ content. Google can choose not to show FAQ rich results; never promise rich-result placement.
 
+## AI answer and retrieval discovery
+
+- `/llms.txt` is the concise, machine-readable catalogue index for AI assistants and retrieval systems. Keep its product URLs, languages, location, contact links and order-policy statements aligned with the live site.
+- Every product detail page has a visible FAQ section. Its FAQPage JSON-LD must be generated from the same visible question-and-answer text; do not add hidden or unsupported answers.
+- Keep the Store entity's Abadan, Khuzestan, Iran location consistent across Persian and English pages. Do not add a street address, coordinates, opening hours, ratings or delivery guarantees unless verified.
+- Keep AI-facing descriptions explicit about the direct-order workflow: prices and stock are not live on the website, and online checkout is not available.
+- Do not infer ingredients, allergens, caffeine, sugar, nutrition, net weight or pack quantities from product names or posters.
+
 ## Sitemap and robots
 - Keep every indexable canonical URL in sitemap exactly once.
 - Keep reciprocal xhtml:link hreflang links for Persian and English URL pairs.
