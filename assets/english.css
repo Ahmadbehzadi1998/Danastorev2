@@ -58,3 +58,13 @@ html[lang="en"] .languageSwitch:hover{background:#493422;border-color:#c69a58}
 @media(max-width:420px){
  html[lang="en"] .actions{grid-template-columns:1fr}
 }
+
+/* Mobile rendering performance: defer off-screen sections and reduce expensive effects. */
+@media (max-width: 800px) {
+  .detailsSection, .related, .faq { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .relatedGrid a:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
