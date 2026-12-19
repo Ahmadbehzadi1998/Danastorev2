@@ -128,7 +128,7 @@ test('custom 404 is branded, noindex and links back to the catalogue',()=>{
 });
 test('service worker is versioned for this release and never caches private endpoints',()=>{
  const sw=read('sw.js');
- assert.match(sw,/dana-store-v15-custom-app-icon/);
+ assert.match(sw,/dana-store-v16-mobile-rendering/);
  assert.match(sw,/url\.pathname\.startsWith\("\/api\/"\)/);
  assert.ok(sw.includes('"\/admin.html"'));
  assert.ok(sw.includes('"\/ai-admin.html"'));
