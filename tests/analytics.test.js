@@ -29,13 +29,11 @@ test('Vercel Analytics queue is initialized before custom events are tracked', (
   assert.match(analytics, /window\.va\('event'/);
 });
 
-test('all Persian and English storefront pages load Vercel Web Analytics after the event queue', () => {
+test('all Persian and English storefront pages avoid loading disabled Vercel Web Analytics', () => {
   for (const page of pages) {
     const html = fs.readFileSync(path.join(__dirname, '..', page), 'utf8');
     const customAnalytics = html.indexOf('<script defer src="/assets/analytics.js"></script>');
-    const vercelAnalytics = html.indexOf('<script defer src="/_vercel/insights/script.js"></script>');
-    assert.notEqual(customAnalytics, -1, page + ' must load custom analytics');
-    assert.ok(vercelAnalytics > customAnalytics, page + ' must load Vercel Analytics after queue initialization');
-    assert.equal((html.match(/_vercel\/insights\/script\.js/g) || []).length, 1, page + ' must load Vercel Analytics once');
+    assert.notEqual(customAnalytics, -1, page + ' must load custom event instrumentation');
+    assert.equal(html.includes('/_vercel/insights/script.js'), false, page + ' must not request the disabled Vercel Analytics script');
   }
 });
