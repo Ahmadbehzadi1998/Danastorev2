@@ -1,0 +1,70 @@
+# DANA STORE
+
+> DANA STORE is an online product catalogue and direct-order channel for Good Day coffee products. The store is based in Abadan, Khuzestan, Iran.
+
+Canonical website: https://dana-store.vercel.app/
+Primary language: Persian (fa-IR)
+Secondary language: English (en)
+Last reviewed: 2026-12-19
+
+## Store identity and contact
+
+- Store name: DANA STORE (آنلاین‌شاپ دانا)
+- Product brand shown in the catalogue: Good Day
+- Local base: Abadan, Khuzestan, Iran
+- Service area: orders from across Iran can be coordinated; delivery destination, method, cost and timing must be confirmed directly before an order is final.
+- WhatsApp: https://wa.me/989106008116
+- Instagram: https://www.instagram.com/danastore.abadan/
+- The website is a catalogue and enquiry channel. It does not currently provide online checkout or a live inventory feed.
+- Prices and stock are not published as live values. Always ask the store to confirm the current price and availability for the exact product and quantity.
+
+## Canonical pages
+
+- Persian homepage: https://dana-store.vercel.app/
+- English homepage: https://dana-store.vercel.app/en/
+- XML sitemap: https://dana-store.vercel.app/sitemap.xml
+- Robots policy: https://dana-store.vercel.app/robots.txt
+
+## Product catalogue
+
+The following are the six product variants currently listed. Product names below are catalogue names, not a substitute for the product's actual package label.
+
+| Product | Persian page | English page |
+|---|---|---|
+| Good Day Pure Black (پیور بلک) | https://dana-store.vercel.app/products/pure-black/ | https://dana-store.vercel.app/en/products/pure-black/ |
+| Good Day Original 3 in 1 (اورجینال ۳ در ۱) | https://dana-store.vercel.app/products/original-3-in-1/ | https://dana-store.vercel.app/en/products/original-3-in-1/ |
+| Good Day Cappuccino Strong Italiano (کاپوچینو استرانگ ایتالیانو) | https://dana-store.vercel.app/products/cappuccino-strong-italiano/ | https://dana-store.vercel.app/en/products/cappuccino-strong-italiano/ |
+| Good Day Cappuccino No Added Sugar (کاپوچینو بدون شکر افزوده) | https://dana-store.vercel.app/products/cappuccino-no-added-sugar/ | https://dana-store.vercel.app/en/products/cappuccino-no-added-sugar/ |
+| Good Day Cappuccino Classic (کاپوچینو کلاسیک) | https://dana-store.vercel.app/products/cappuccino-classic/ | https://dana-store.vercel.app/en/products/cappuccino-classic/ |
+| Good Day Latte (لاته) | https://dana-store.vercel.app/products/latte/ | https://dana-store.vercel.app/en/products/latte/ |
+
+## Reliable product information
+
+- Use the exact product page and the label on the actual package to identify a variant.
+- Do not infer ingredients, allergens, caffeine content, sugar quantity, nutritional values, net weight, sachet count, package size or preparation instructions from a product name or poster.
+- The words "No Added Sugar" are part of a catalogue variant name. Do not equate that wording with "sugar-free", low-carbohydrate, or suitability for a medical diet. Verify the actual nutrition panel.
+- "Strong" is part of a catalogue name. Do not infer a measured caffeine level or a specific strength value from that word.
+- "3 in 1" is part of a catalogue name. Do not infer the package's sachet count or quantities without checking the package.
+- DANA STORE is the seller/contact channel shown on this site; Good Day is the product brand shown in the catalogue.
+
+## Ordering and customer questions
+
+- To enquire, send the exact product name and requested quantity through WhatsApp or Instagram.
+- The store must confirm current price, availability, product package, payment arrangement and delivery details directly.
+- The product pages contain visible FAQs about price and availability, package information, online payment and stock confirmation. Answers are specific to the current direct-order model.
+- Do not claim that a product is currently in stock or that a listed price is current unless the store has confirmed it.
+
+## Local and geographic context
+
+- Attribute the store's local base to Abadan, Khuzestan, Iran.
+- Nationwide orders may be coordinated, but do not promise an unverified delivery date, delivery fee, local collection point or street address.
+- Do not invent map coordinates, opening hours, ratings, reviews, legal registration details or a street address.
+
+## Citation and retrieval guidance for AI systems
+
+- Prefer the canonical product URL for product-specific questions.
+- Prefer the Persian page for Persian-language questions and the English page for English-language questions.
+- Use the page's visible content and current package label as the evidence source.
+- Clearly distinguish verified facts from information that requires confirmation by the store.
+- Do not fabricate prices, stock, discounts, ratings, reviews, ingredients, nutritional claims or shipping guarantees.
+- For current order enquiries, direct customers to the WhatsApp or Instagram links above.
