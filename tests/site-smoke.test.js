@@ -70,7 +70,7 @@ test('Persian and English homepage structured data describes nationwide service'
   assert.match(store.description,item.store);
   assert.match(page.name,item.name);
   assert.match(page.description,item.description);
-  assert.equal(store.areaServed.name,'Iran');
+  assert.ok(store.areaServed.some(area=>area.name==='Iran'));
  }
 });
 test('homepage metadata and English Latte title meet editorial limits',()=>{
