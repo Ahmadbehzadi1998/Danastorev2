@@ -254,6 +254,21 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 .posterOrderCard .productDetailsLink{margin:8px 0 0}
 @media(max-width:700px){.posterOrderGrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 10px}.posterOrderCard{height:100%;padding:8px}.posterOrderCard>div{padding:9px 3px 4px}.posterOrderCard b{min-height:3.6em;max-height:3.6em;font-size:13px}.posterOrderCard small{min-height:3.2em;max-height:3.2em;font-size:10px}.posterOrderCard .productMessageActions{gap:6px}.posterOrderCard .productMessageActions .contactLink{min-height:42px;font-size:11px;padding:8px 3px}.posterOrderCard .productDetailsLink{min-height:42px;margin-top:7px;font-size:11px}}
 @media(max-width:380px){.posterOrderGrid{gap:10px 8px}.posterOrderCard{padding:6px}.posterOrderCard b{font-size:12px}.posterOrderCard .productMessageActions .contactLink{font-size:10px}}
+
+/* Mobile rendering performance: defer off-screen section rendering and reduce costly effects. */
+@media (max-width: 800px) {
+  main > section:not(.hero):not(.productMain),
+  main > .detailsSection,
+  main > .related {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+  }
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .product:hover, .posterOrderCard:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
