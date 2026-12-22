@@ -74,3 +74,32 @@ window.addEventListener('appinstalled', function () {
   isStandalone = true;
   hideInstallButton();
 });
+
+
+// Keep a clear, product-aware order action within thumb reach on small screens.
+(function mountMobileOrderBar() {
+  if (document.getElementById('dana-mobile-order-bar')) return;
+  var isEnglish = document.documentElement.lang === 'en';
+  var path = window.location.pathname;
+  var isProductPage = /\\/(?:en\\/)?products\\/[a-z0-9-]+\\//i.test(path);
+  var productWhatsApp = document.querySelector('.productInfo .actions a[href^="https://wa.me/"], .productMessageActions a.waMessage[href^="https://wa.me/"]');
+  var orderUrl = productWhatsApp ? productWhatsApp.href : (isEnglish ? "https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20please%20confirm%20today's%20prices%20and%20availability%20for%20Good%20Day%20products.%20Thank%20you." : "https://wa.me/989106008116?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D9%88%D8%B2%20%D9%88%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20Good%20Day%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF.%20%D9%85%D9%85%D9%86%D9%88%D9%86.");
+  var catalogUrl = isEnglish ? (isProductPage ? '/en/#orders' : '#orders') : (isProductPage ? '/#orders' : '#orders');
+  var bar = document.createElement('nav');
+  bar.id = 'dana-mobile-order-bar';
+  bar.className = 'mobileOrderBar';
+  bar.setAttribute('aria-label', isEnglish ? 'Quick order links' : 'دسترسی سریع به سفارش');
+  var order = document.createElement('a');
+  order.className = 'mobileOrderPrimary';
+  order.href = orderUrl;
+  order.target = '_blank';
+  order.rel = 'noopener noreferrer';
+  order.textContent = isEnglish ? (isProductPage ? 'Enquire on WhatsApp' : 'Order on WhatsApp') : (isProductPage ? 'استعلام و سفارش' : 'سفارش در واتساپ');
+  order.setAttribute('aria-label', isEnglish ? 'Open WhatsApp to enquire about this store or product' : 'بازکردن واتساپ برای استعلام و سفارش');
+  var catalog = document.createElement('a');
+  catalog.className = 'mobileOrderSecondary';
+  catalog.href = catalogUrl;
+  catalog.textContent = isEnglish ? 'View products' : 'مشاهدهٔ محصولات';
+  bar.append(order, catalog);
+  document.body.appendChild(bar);
+}());
