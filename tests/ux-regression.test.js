@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 
@@ -60,4 +61,17 @@ test('English layout keeps the new trust strip and quick actions left-to-right',
 
 test('new mobile UX release rotates the service worker cache', () => {
   assert.match(read('sw.js'), /dana-store-v17-conversion-ux/);
+});
+
+test('browser JavaScript assets parse without syntax errors', () => {
+  for (const file of ['assets/store.js', 'assets/ai-assistant.js', 'assets/analytics.js']) {
+    assert.doesNotThrow(() => new vm.Script(read(file), { filename: file }), file);
+  }
+});
+
+test('product route detection safely covers Persian and English product URLs', () => {
+  const script = read('assets/store.js');
+  assert.match(script, /path\.indexOf\('\/products\/'\) !== -1/);
+  assert.match(script, /\.productInfo \.actions a\[href\^="https:\/\/wa\.me\/"\]/);
+  assert.match(script, /dana-mobile-order-bar/);
 });
