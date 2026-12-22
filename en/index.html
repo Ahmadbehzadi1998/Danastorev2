@@ -288,6 +288,56 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 }
 
 
+
+/* Richer scroll choreography: directional reveals, staggered groups and image masks */
+.scroll-reveal { will-change: opacity, transform; }
+.scroll-reveal.reveal-left { transform: translate3d(-34px,12px,0); }
+.scroll-reveal.reveal-right { transform: translate3d(34px,12px,0); }
+.scroll-reveal.reveal-scale { transform: translate3d(0,18px,0) scale(.965); }
+.scroll-reveal.reveal-soft { transform: translate3d(0,12px,0); filter: blur(5px); }
+.scroll-reveal.is-visible { filter: blur(0); }
+.scroll-reveal.reveal-left.is-visible,
+.scroll-reveal.reveal-right.is-visible { transform: translate3d(0,0,0); }
+.scroll-reveal.reveal-scale.is-visible { transform: translate3d(0,0,0) scale(1); }
+.scroll-reveal.reveal-soft.is-visible { transform: translate3d(0,0,0); }
+.reveal-stagger > * {
+  opacity: 0; transform: translate3d(0,18px,0);
+  transition: opacity .55s ease, transform .65s cubic-bezier(.2,.75,.25,1);
+  transition-delay: calc(var(--child-index,0) * 85ms);
+}
+.reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+.posterOrderCard.scroll-reveal { transition-duration: .8s; }
+.posterOrderCard.scroll-reveal > img {
+  clip-path: inset(5% 3% 5% 3% round 14px);
+  transition: clip-path .85s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.posterOrderCard.scroll-reveal.is-visible > img { clip-path: inset(0 round 14px); }
+.sectionHead h2 { position: relative; }
+.sectionHead.is-visible h2::after {
+  content: ""; display: block; width: min(74px,22%); height: 2px;
+  margin-top: 12px; background: linear-gradient(90deg,#a8794c,transparent);
+  transform-origin: left; animation: headingLine .8s .18s both cubic-bezier(.2,.7,.2,1);
+}
+@keyframes headingLine { from { transform: scaleX(0); opacity: .2; } to { transform: scaleX(1); opacity: 1; } }
+.orderStep { transition: transform .35s ease, box-shadow .35s ease; }
+.orderStep.is-visible { animation: stepSettle .6s both; }
+@keyframes stepSettle { from { opacity: .45; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .orderStep:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(40,25,14,.09); }
+}
+@media (max-width:700px) {
+  .scroll-reveal.reveal-left { transform: translate3d(-18px,10px,0); }
+  .scroll-reveal.reveal-right { transform: translate3d(18px,10px,0); }
+  .reveal-stagger > * { transition-delay: calc(var(--child-index,0) * 55ms); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .scroll-reveal,.scroll-reveal.is-visible,.reveal-stagger > *,.reveal-stagger.is-visible > * {
+    opacity:1!important; transform:none!important; filter:none!important; clip-path:none!important;
+    transition:none!important; animation:none!important; will-change:auto;
+  }
+  .sectionHead.is-visible h2::after { animation:none!important; }
+}
+
 /* Premium page loading, scroll reveal and reading progress */
 html { scroll-behavior: smooth; }
 body { opacity: 1; }
@@ -396,6 +446,26 @@ html[dir="rtl"] #pageProgress { transform-origin: right center; }
   } else {
     targets.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+
+  /* Add varied but restrained reveal directions and stagger child groups. */
+  var revealNodes = Array.prototype.slice.call(targets);
+  revealNodes.forEach(function (el, index) {
+    if (el.classList.contains('sectionHead')) el.classList.add('reveal-soft');
+    else if (el.classList.contains('posterOrderCard')) el.classList.add('reveal-scale');
+    else if (el.classList.contains('orderStep')) el.classList.add(index % 2 ? 'reveal-right' : 'reveal-left');
+    else if (el.classList.contains('seoFaq')) el.classList.add('reveal-soft');
+    else if (el.classList.contains('orderNote')) el.classList.add('reveal-scale');
+    else if (index % 2) el.classList.add('reveal-right');
+    else el.classList.add('reveal-left');
+  });
+  document.querySelectorAll('.orderSteps, .foot, .heroBtns').forEach(function (group) {
+    group.classList.add('reveal-stagger');
+    Array.prototype.forEach.call(group.children, function (child, index) {
+      child.style.setProperty('--child-index', index);
+    });
+  });
+
 
   document.querySelectorAll('.posterOrderCard > img').forEach(function (img) {
     if (!img.complete) img.classList.add('image-loading');
