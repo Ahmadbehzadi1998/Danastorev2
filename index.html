@@ -309,6 +309,91 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
  .actions .btn,.actions .languageSwitch{padding:6px 7px;font-size:9px}
 }
 
+
+/* Preview: polished motion for product order cards and action buttons */
+@keyframes orderCardReveal {
+  from { opacity: 0; transform: translate3d(0, 18px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.posterOrderCard {
+  transform-origin: 50% 70%;
+  animation: orderCardReveal .65s cubic-bezier(.2,.75,.25,1) both;
+  will-change: transform, opacity;
+}
+.posterOrderCard:nth-child(2) { animation-delay: .07s; }
+.posterOrderCard:nth-child(3) { animation-delay: .14s; }
+.posterOrderCard:nth-child(4) { animation-delay: .21s; }
+.posterOrderCard:nth-child(5) { animation-delay: .28s; }
+.posterOrderCard:nth-child(6) { animation-delay: .35s; }
+.posterOrderCard > img { transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .45s ease; }
+.posterOrderCard .contactLink,
+.posterOrderCard .productDetailsLink,
+.orderNote .btn,
+.heroBtns .btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform .22s ease, box-shadow .25s ease, filter .25s ease, background-color .25s ease;
+}
+.posterOrderCard .contactLink::after,
+.posterOrderCard .productDetailsLink::after,
+.orderNote .btn::after,
+.heroBtns .btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -30% auto -30% -55%;
+  width: 34%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
+  transition: left .55s ease;
+  pointer-events: none;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .posterOrderCard { transition: transform .35s cubic-bezier(.2,.75,.25,1), box-shadow .35s ease, border-color .35s ease; }
+  .posterOrderCard:hover {
+    transform: translate3d(0,-7px,0);
+    box-shadow: 0 20px 44px rgba(34,20,12,.14);
+    border-color: rgba(174,128,77,.55);
+  }
+  .posterOrderCard:hover > img { transform: scale(1.035); filter: saturate(1.04); }
+  .posterOrderCard .contactLink:hover,
+  .posterOrderCard .productDetailsLink:hover,
+  .orderNote .btn:hover,
+  .heroBtns .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(35,22,13,.16);
+    filter: brightness(1.045);
+  }
+  .posterOrderCard .contactLink:hover::after,
+  .posterOrderCard .productDetailsLink:hover::after,
+  .orderNote .btn:hover::after,
+  .heroBtns .btn:hover::after { left:125%; }
+}
+.posterOrderCard .contactLink:active,
+.posterOrderCard .productDetailsLink:active,
+.orderNote .btn:active,
+.heroBtns .btn:active { transform: translateY(1px) scale(.98); }
+.posterOrderCard .contactLink:focus-visible,
+.posterOrderCard .productDetailsLink:focus-visible,
+.orderNote .btn:focus-visible,
+.heroBtns .btn:focus-visible {
+  outline: 2px solid var(--gold, #b58a58);
+  outline-offset: 3px;
+}
+@media (max-width:800px) {
+  .posterOrderCard { animation-duration: .5s; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .posterOrderCard { animation: none !important; will-change: auto; }
+  .posterOrderCard > img,
+  .posterOrderCard .contactLink,
+  .posterOrderCard .productDetailsLink,
+  .orderNote .btn,
+  .heroBtns .btn { transition: none !important; }
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
