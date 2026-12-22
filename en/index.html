@@ -162,11 +162,79 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* UX refresh: clearer hierarchy, trust cues and mobile-first actions */
+.hero{padding:clamp(38px,5vw,68px) 0 42px}
+.hero h1{max-width:680px;letter-spacing:-.02em}
+.hero p{font-size:15px;line-height:2.1}
+.heroBtns{gap:10px;align-items:center}
+.heroBtns .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.heroContact{background:rgba(255,250,242,.62);color:#382317;border:1px solid #b98b4c}
+.heroContact:hover{background:#fffaf2;border-color:#78542e}
+.servicePillars{padding:20px 0 8px;background:#fffaf2}
+.servicePillarsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.servicePillar{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fffdf9}
+.servicePillarIcon{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f2e4cf;color:#76502c;font-size:12px;font-weight:900}
+.servicePillar strong{display:block;font-size:13px;line-height:1.6}
+.servicePillar small{display:block;margin-top:3px;color:var(--muted);font-size:11px;line-height:1.8}
+.catalogNote{display:flex;align-items:flex-start;gap:10px;margin:20px 0 0;padding:14px 16px;border:1px solid #e8d8c1;border-right:3px solid var(--gold);border-radius:14px;background:#f7f0e5;color:#62482e;font-size:12px;line-height:1.9}
+.catalogNote strong{flex:0 0 auto;color:#382317}
+.catalogNote span{color:#705a45}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a87536;outline-offset:3px}
+.btn,.languageSwitch,.productMessageActions a{transition:background-color .18s ease,border-color .18s ease,transform .18s ease}
+.btn:active,.productMessageActions a:active{transform:translateY(1px)}
+.mobileOrderBar{display:none}
+@media(max-width:800px){
+ .navin{height:auto;min-height:0;padding:9px 0;align-items:center;flex-wrap:wrap;row-gap:8px}
+ .brand{flex:1 1 100%;justify-content:center}
+ .links{display:none}
+ .actions{width:100%;justify-content:center;gap:7px;flex-wrap:wrap}
+ .actions .btn{min-height:40px;padding:8px 12px;font-size:11px}
+ .actions .languageSwitch{min-height:40px;padding:8px 12px}
+ .hero{padding:36px 0 28px}
+ .heroGrid{grid-template-columns:1fr;gap:20px}
+ .heroVisual{min-height:220px}
+ .cup{font-size:104px}
+ .servicePillars{padding:14px 0 4px}
+ .servicePillarsGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .servicePillar{display:block;padding:10px 8px;text-align:center;border-radius:13px}
+ .servicePillarIcon{margin:0 auto 7px;width:31px;height:31px;flex-basis:31px;font-size:10px}
+ .servicePillar strong{font-size:11px}
+ .servicePillar small{font-size:10px;line-height:1.65}
+ .catalogNote{display:block;margin-top:15px;padding:12px;font-size:11px}
+ .catalogNote strong{display:block;margin-bottom:3px}
+ .mobileOrderBar{position:fixed;inset:auto 0 0;z-index:12;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e4d4bd;background:rgba(255,250,242,.97);box-shadow:0 -8px 26px rgba(48,31,18,.12);backdrop-filter:blur(14px)}
+ .mobileOrderBar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:13px;font-size:12px;font-weight:800;text-align:center}
+ .mobileOrderPrimary{background:var(--ink);color:#fffaf2}
+ .mobileOrderSecondary{background:#f3e7d6;border:1px solid #d7c1a2;color:#382317}
+ .footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .servicePillar{padding:9px 5px}
+ .servicePillar strong{font-size:10px}
+ .servicePillar small{font-size:9px}
+ .heroBtns{display:grid;grid-template-columns:1fr 1fr}
+ .heroBtns .btn{padding:10px 8px;font-size:11px}
+ .mobileOrderBar{padding-left:10px;padding-right:10px;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.languageSwitch,.productMessageActions a{transition:none}}
+
+/* UX refresh: English LTR trust cues and persistent mobile ordering */
+html[lang="en"] .servicePillars,html[lang="en"] .catalogNote,html[lang="en"] .mobileOrderBar{direction:ltr;text-align:left}
+html[lang="en"] .servicePillar{direction:ltr}
+html[lang="en"] .catalogNote{border-right:1px solid #e8d8c1;border-left:3px solid #c69a58}
+html[lang="en"] .catalogNote strong{color:#382317}
+html[lang="en"] .catalogNote span{color:#705a45}
+html[lang="en"] .heroContact{color:#382317}
+html[lang="en"] .mobileOrderPrimary{background:#24160f;color:#fffaf2}
+html[lang="en"] .mobileOrderSecondary{background:#f3e7d6;color:#382317}
+
 </style><link rel="stylesheet" href="/assets/english.css?v=20261219-mobile"></head><body>
 <div class="top">Good Day Coffee Collection · Nationwide delivery across Iran · Based in Abadan</div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="/en/"><div class="mark"><img src="/assets/dana-store-logo.png" alt="DANA STORE" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div>DANA STORE<small>Good Day Coffee & Beverages</small></div></a><nav class="links"><a href="#orders">Products</a><a href="#footer">Contact</a></nav><div class="actions"><button class="btn dark" id="installAppButton" type="button" hidden>Install app</button><a class="btn dark" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="languageSwitch" href="/" lang="fa" hreflang="fa" aria-label="فارسی — View this website in Persian">فارسی</a></div></div></header>
 <main>
-<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">DANA STORE · GOOD DAY COLLECTION</div><h1>Start your day with a <span>good cup.</span></h1><p>Explore Good Day coffee and beverage products, view each product page and place your order directly through WhatsApp or Instagram.</p><div class="heroBtns"><a class="btn dark" href="#orders">Explore products</a></div></div><div class="heroVisual"><div class="cup">☕</div><div class="heroTag"><b>Good Day</b><span>A good choice for your everyday coffee moment</span></div></div></div></section>
+<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">DANA STORE · GOOD DAY COLLECTION</div><h1>Start your day with a <span>good cup.</span></h1><p>Explore Good Day coffee and beverage products, view each product page and place your order directly through WhatsApp or Instagram.</p><div class="heroBtns"><a class="btn dark" href="#orders">Explore products</a><a class="btn outline heroContact" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20please%20confirm%20today's%20prices%20and%20availability%20for%20Good%20Day%20products.%20Thank%20you." target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div><div class="heroVisual"><div class="cup">☕</div><div class="heroTag"><b>Good Day</b><span>A good choice for your everyday coffee moment</span></div></div></div></section>
+<section class="servicePillars" aria-label="Why shop with DANA STORE"><div class="wrap servicePillarsGrid"><article class="servicePillar"><span class="servicePillarIcon" aria-hidden="true">01</span><div><strong>Direct ordering</strong><small>Talk to the store on WhatsApp or Instagram</small></div></article><article class="servicePillar"><span class="servicePillarIcon" aria-hidden="true">02</span><div><strong>Delivery across Iran</strong><small>Confirm destination, method and timing before approval</small></div></article><article class="servicePillar"><span class="servicePillarIcon" aria-hidden="true">03</span><div><strong>Clear enquiries</strong><small>Today's price and availability are confirmed before ordering</small></div></article></div></section>
 <section class="order" id="orders"><div class="wrap">
 <div class="sectionHead"><div><div class="eyebrow">DANA STORE · GOOD DAY</div><h2>Good Day Products</h2><p>Choose a product and contact us directly to enquire or order.</p></div></div>
 <div class="posterOrderGrid" id="posterOrderGrid"><article class="posterOrderCard"><img src="/assets/pure-black-poster.webp" alt="Official Good Day Pure Black coffee poster" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async"><div><b>Pure Black</b><small>PURE BLACK</small><div class="productMessageActions"><a class="waMessage contactLink" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20I%20would%20like%20to%20enquire%20about%20Pure%20Black%20(Good%20Day).%20Please%20confirm%20today%E2%80%99s%20price%2C%20availability%20and%20package%20details.%20Thank%20you." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="igMessage contactLink" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="productDetailsLink" href="/en/products/pure-black/" aria-label="View details — Pure Black">View details</a></div></div></article>
@@ -175,6 +243,8 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 <article class="posterOrderCard"><img src="/assets/no-added-sugar-poster.webp" alt="Official Good Day Cappuccino No Added Sugar poster" width="900" height="1200" loading="lazy" decoding="async"><div><b>Cappuccino No Added Sugar</b><small>NO ADDED SUGAR</small><div class="productMessageActions"><a class="waMessage contactLink" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20I%20would%20like%20to%20enquire%20about%20Cappuccino%20No%20Added%20Sugar%20(Good%20Day).%20Please%20confirm%20today%E2%80%99s%20price%2C%20availability%20and%20package%20details.%20Thank%20you." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="igMessage contactLink" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="productDetailsLink" href="/en/products/cappuccino-no-added-sugar/" aria-label="View details — Cappuccino No Added Sugar">View details</a></div></div></article>
 <article class="posterOrderCard"><img src="/assets/cappuccino-classic-poster.webp" alt="Official Good Day Cappuccino Classic poster" width="900" height="1200" loading="lazy" decoding="async"><div><b>Cappuccino Classic</b><small>CAPPUCCINO CLASSIC</small><div class="productMessageActions"><a class="waMessage contactLink" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20I%20would%20like%20to%20enquire%20about%20Cappuccino%20Classic%20(Good%20Day).%20Please%20confirm%20today%E2%80%99s%20price%2C%20availability%20and%20package%20details.%20Thank%20you." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="igMessage contactLink" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="productDetailsLink" href="/en/products/cappuccino-classic/" aria-label="View details — Cappuccino Classic">View details</a></div></div></article>
 <article class="posterOrderCard"><img src="/assets/latte-poster.webp" alt="Official Good Day Latte poster" width="900" height="1200" loading="lazy" decoding="async"><div><b>Latte</b><small>LATTE</small><div class="productMessageActions"><a class="waMessage contactLink" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20I%20would%20like%20to%20enquire%20about%20Latte%20(Good%20Day).%20Please%20confirm%20today%E2%80%99s%20price%2C%20availability%20and%20package%20details.%20Thank%20you." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="igMessage contactLink" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="productDetailsLink" href="/en/products/latte/" aria-label="View details — Latte">View details</a></div></div></article></div>
+<aside class="catalogNote" role="note"><strong>Before you order</strong><span>Confirm today's price, availability, package details and delivery charge with the store. A product listing does not guarantee current stock.</span></aside>
+
 <div class="orderNote"><span>Easy, direct ordering</span><a class="btn dark" href="https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20I%20would%20like%20to%20enquire%20about%20Good%20Day%20products%20(Good%20Day).%20Please%20confirm%20today%E2%80%99s%20price%2C%20availability%20and%20package%20details.%20Thank%20you." target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a></div>
 </div></section>
 <section class="seoContent" aria-labelledby="store-info-heading"><div class="wrap">
