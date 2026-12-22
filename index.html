@@ -550,6 +550,41 @@ html[dir="rtl"] #pageProgress { transform-origin: right center; }
   }
 }
 
+
+/* FIX: product cards must size to their own content, never stretch to the tallest row. */
+.posterOrderGrid{
+  align-items:start!important;
+  grid-auto-rows:auto!important;
+}
+.posterOrderCard{
+  display:flex!important;
+  flex-direction:column!important;
+  align-self:start!important;
+  height:auto!important;
+  min-height:0!important;
+}
+.posterOrderCard>img{
+  flex:0 0 auto!important;
+  height:auto!important;
+  aspect-ratio:3/4!important;
+}
+.posterOrderCard>div{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  min-height:0!important;
+}
+.posterOrderCard b{
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+.posterOrderCard small{
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
