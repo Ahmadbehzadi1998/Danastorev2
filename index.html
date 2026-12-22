@@ -476,6 +476,24 @@ html[dir="rtl"] #pageProgress { transform-origin: right center; }
   .posterOrderCard > img.image-loading { animation: none; }
 }
 
+
+/* Product artwork enters with its own motion when its card reaches the viewport. */
+@keyframes productArtworkEnter {
+  0% { opacity: 0; transform: translate3d(0,34px,0) scale(.88) rotate(-2deg); filter: blur(7px); clip-path: inset(10% 8% 18% round 18px); }
+  65% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translate3d(0,0,0) scale(1) rotate(0); filter: blur(0); clip-path: inset(0 round 10px); }
+}
+.posterOrderCard > img { transform-origin: 50% 70%; }
+.posterOrderCard.scroll-reveal.is-visible > img {
+  animation: productArtworkEnter .95s cubic-bezier(.16,.72,.22,1) both;
+  animation-delay: .12s;
+}
+.posterOrderCard:nth-child(3n+2).scroll-reveal.is-visible > img { animation-delay: .2s; }
+.posterOrderCard:nth-child(3n).scroll-reveal.is-visible > img { animation-delay: .28s; }
+@media (prefers-reduced-motion: reduce) {
+  .posterOrderCard.scroll-reveal.is-visible > img { animation: none!important; }
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
