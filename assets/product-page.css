@@ -88,3 +88,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Persistent mobile product action bar */
+.mobileOrderBar{display:none}
+@media(max-width:760px){
+ .mobileOrderBar{position:fixed;inset:auto 0 0;z-index:12;display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #594635;background:rgba(23,18,14,.97);box-shadow:0 -8px 26px rgba(0,0,0,.24);backdrop-filter:blur(14px)}
+ .mobileOrderBar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:13px;font-size:12px;font-weight:800;text-align:center}
+ .mobileOrderPrimary{background:#c69a58;color:#17120e}
+ .mobileOrderSecondary{background:#302418;border:1px solid #806345;color:#f5ecdf}
+ .footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+}
