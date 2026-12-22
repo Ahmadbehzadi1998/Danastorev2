@@ -94,11 +94,10 @@ test('accessible names on homepage links start with their visible labels',()=>{
   }
  }
 });
-test('sitemap timestamps reflect the latest product and homepage updates',()=>{
+test('sitemap timestamps reflect the current homepage and product UX release',()=>{
  const sitemap=read('sitemap.xml');
- assert.equal((sitemap.match(/<lastmod>2026-12-19<\/lastmod>/g)||[]).length,12);
- assert.equal((sitemap.match(/<lastmod>2026-12-16<\/lastmod>/g)||[]).length,2);
- assert.doesNotMatch(sitemap,/<lastmod>2026-11-27<\/lastmod>/);
+ assert.equal((sitemap.match(/<lastmod>2026-12-22<\\/lastmod>/g)||[]).length,14);
+ assert.doesNotMatch(sitemap,/<lastmod>2026-12-(?:16|19)<\\/lastmod>/);
  for(const [slug] of products)assert.ok(sitemap.includes(`/products/${slug}/`));
 });
 test('robots excludes private API and admin routes',()=>{
@@ -128,7 +127,7 @@ test('custom 404 is branded, noindex and links back to the catalogue',()=>{
 });
 test('service worker is versioned for this release and never caches private endpoints',()=>{
  const sw=read('sw.js');
- assert.match(sw,/dana-store-v16-mobile-rendering/);
+ assert.match(sw,/dana-store-v17-conversion-ux/);
  assert.match(sw,/url\.pathname\.startsWith\("\/api\/"\)/);
  assert.ok(sw.includes('"\/admin.html"'));
  assert.ok(sw.includes('"\/ai-admin.html"'));
