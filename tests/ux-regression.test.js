@@ -75,3 +75,11 @@ test('product route detection safely covers Persian and English product URLs', (
   assert.match(script, /\.productInfo \.actions a\[href\^="https:\/\/wa\.me\/"\]/);
   assert.match(script, /dana-mobile-order-bar/);
 });
+
+test('homepage quick-order destination stays generic and product pages stay product-specific', () => {
+  const script = read('assets/store.js');
+  assert.match(script, /var productWhatsApp = isProductPage/);
+  assert.match(script, /isProductPage && productWhatsApp/);
+  assert.match(script, /please%20confirm%20today/);
+  assert.doesNotMatch(script, /var productWhatsApp = document\.querySelector\('\.productInfo[\s\S]*\.productMessageActions/);
+});
