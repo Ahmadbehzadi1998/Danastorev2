@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17120e">
+<meta name="theme-color" content="#211a15">
 <meta name="description" content="خرید و معرفی قهوه‌های Good Day در DANA STORE آبادان؛ مشاهدهٔ محصولات، استعلام قیمت روز و ثبت سفارش مستقیم با ارسال به سراسر ایران.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://dana-store.vercel.app/"><link rel="alternate" hreflang="fa" href="https://dana-store.vercel.app/"><link rel="alternate" hreflang="en" href="https://dana-store.vercel.app/en/"><link rel="alternate" hreflang="x-default" href="https://dana-store.vercel.app/">
@@ -269,12 +269,116 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
-</style></head>
+</style><style id="dana-premium-remaster">
+/* DANA STORE premium editorial remaster */
+:root{--ink:#211a15;--coffee:#35261c;--cream:#f5efe5;--paper:#fbf8f2;--gold:#b58a50;--muted:#786c60;--line:#e8dfd3;--green:#2d684c;--white:#fffefa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+button{transition:background .2s ease,border-color .2s ease,transform .2s ease}
+:focus-visible{outline:3px solid #bd965e;outline-offset:4px}
+.wrap{width:min(1220px,calc(100% - 56px));margin-inline:auto}
+.top{background:#211a15;color:#f2e8da;padding:9px 16px;font-size:11px;letter-spacing:.2px}
+.nav{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(82,62,45,.12)}
+.navin{min-height:82px;height:auto;padding-block:10px;gap:24px}
+.brand{gap:13px;color:var(--ink);font-size:17px;letter-spacing:.5px}
+.brand small{font-size:10px;color:#817465;letter-spacing:0;margin-top:1px}
+.mark{width:47px;height:47px;flex:0 0 47px;background:#eee2cf;border:1px solid #d7c4a8;outline:0;border-radius:50%;overflow:hidden}
+.links{gap:26px;font-size:12px;color:#61554a}
+.links a:hover,.footer a:hover{color:var(--gold)}
+.actions{align-items:center;gap:10px;font-size:12px}
+.actions .btn,.btn{min-height:44px;padding:10px 19px;border-radius:3px;font-size:12px;letter-spacing:.1px}
+.dark{background:var(--ink);color:#fff}
+.dark:hover{background:#5b422e;color:#fff;transform:translateY(-1px)}
+.outline{border:1px solid #cbbba6;color:var(--coffee)}
+.languageSwitch{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 12px;border:1px solid var(--line);color:var(--coffee);border-radius:3px;font-size:11px}
+.languageSwitch:hover{border-color:var(--gold);color:var(--gold)}
+.hero{position:relative;padding:70px 0 62px;min-height:570px;background:linear-gradient(115deg,#f1e9dc 0%,#f8f4ec 48%,#f3ece1 100%);isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 15% 10%,rgba(189,151,95,.19),transparent 32%),radial-gradient(ellipse at 90% 90%,rgba(94,67,46,.08),transparent 35%)}
+.heroGrid{grid-template-columns:1.02fr .98fr;gap:64px;max-width:1160px}
+.heroGrid>div:first-child{max-width:570px}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#957142}
+.hero h1{font-size:clamp(38px,5vw,62px);line-height:1.42;letter-spacing:-1.2px;color:#211a15;margin:18px 0 16px;max-width:680px}
+.hero h1 span{color:#8a6338;white-space:nowrap}
+.hero p{font-size:14px;line-height:2.2;color:#6f6255;max-width:510px}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.heroBtns .btn{min-height:48px;padding-inline:24px}
+.heroMeta{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:26px;color:#786b5d;font-size:11px}
+.heroMeta span{padding-inline:11px;border-inline-start:1px solid #d0c1ae}
+.heroMeta span:first-child{border-inline-start:0;padding-inline-start:0}
+.heroVisual{position:relative;min-height:410px;border-radius:2px;background:linear-gradient(145deg,#dfd0ba,#f4ede2 58%,#e7d9c7);box-shadow:20px 25px 55px rgba(53,38,28,.10);overflow:hidden;isolation:isolate}
+.heroVisual:before{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(128,94,54,.22);border-radius:50%;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:-1}
+.heroVisual:after{content:"";position:absolute;width:460px;height:460px;border:1px solid rgba(128,94,54,.12);border-radius:50%;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:-1}
+.heroProductImage{display:block;position:absolute;inset:8% 12%;width:76%;height:82%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(45,30,18,.18))}
+.heroTag{position:absolute;z-index:2;bottom:20px;inset-inline-start:20px;color:#f9f1e5;background:#2a211a;padding:11px 17px;min-width:160px}
+.heroTag b{font-size:15px;display:block;letter-spacing:1px}
+.heroTag span{font-size:10px;color:#d9c7ad}
+.trustStrip{padding:22px 0;background:#fffdf8;border-bottom:1px solid var(--line)}
+.trustGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.trustItem{display:flex;align-items:center;gap:14px;padding:7px 25px;border-inline-start:1px solid var(--line)}
+.trustItem:first-child{border-inline-start:0}
+.trustNum{font-family:Georgia,serif;color:#b38c59;font-size:25px;line-height:1}
+.trustItem b{display:block;font-size:12px;color:#34271c}
+.trustItem small{display:block;color:#8a7c6d;font-size:10px}
+section{padding:76px 0}
+#orders{background:#f7f3eb}
+.sectionHead{align-items:end;margin-bottom:30px;gap:20px}
+.sectionHead h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.5px;color:#2c2119;margin:7px 0 4px}
+.sectionHead p{font-size:12px;color:#7d7063;line-height:2}
+.posterOrderGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.posterOrderCard{display:flex;flex-direction:column;min-width:0;background:#fffefa;border:1px solid #e8dfd3;border-radius:3px;padding:0;overflow:hidden;box-shadow:0 5px 20px rgba(39,28,20,.035);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.posterOrderCard:hover{transform:translateY(-5px);border-color:#d0b78f;box-shadow:0 18px 34px rgba(39,28,20,.09)}
+.posterOrderCard>img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:contain;background:#efe6d9;margin:0;padding:0}
+.posterOrderCard>div{padding:16px 16px 18px;display:flex;flex:1;flex-direction:column;align-items:stretch;gap:2px}
+.posterOrderCard b{display:block;font-size:15px;color:#2b2119;line-height:1.65;margin:0}
+.posterOrderCard small{display:block;color:#9b8469;font-size:9px;letter-spacing:1.15px;margin:3px 0 13px}
+.productMessageActions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:auto}
+.productMessageActions a{min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:2px;font-size:11px;font-weight:700;padding:8px 10px;text-align:center}
+.waMessage{background:#2d684c;color:white}
+.waMessage:hover{background:#1f5038;color:white}
+.igMessage{background:#f1e9dd;color:#5c4630}
+.igMessage:hover{background:#e6d8c4;color:#3c2c1f}
+.productMessageActions .productDetailsLink{grid-column:1/-1;background:transparent;color:#66513d;border:1px solid #e6dccf}
+.productMessageActions .productDetailsLink:hover{border-color:#b58a50;color:#8a6338}
+.orderNote{margin-top:28px;padding:19px 23px;background:#282019;color:#eee2d1;border:1px solid #45372b;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.orderNote span{font-size:12px}
+.orderNote .btn{background:#d0b080;color:#261b13}
+.orderNote .btn:hover{background:#e0c89f;color:#261b13}
+.seoContent{padding:54px 0 58px;background:#fbf8f2}
+.seoSectionHead{max-width:850px;margin-inline:auto}
+.seoSectionHead p{font-size:13px;line-height:2.2}
+.orderSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:28px 0 42px}
+.orderStep{background:#fffefa;border:1px solid var(--line);padding:20px 19px;border-radius:2px;min-height:126px}
+.orderStep span{display:block;font-family:Georgia,serif;font-size:25px;color:#b58a50;margin-bottom:9px}
+.orderStep strong{display:block;font-size:13px;color:#392a1e}
+.orderStep small{display:block;font-size:11px;color:#807365;line-height:1.9;margin-top:5px}
+.seoFaqList{max-width:850px;margin-inline:auto}
+.seoFaqList h3{font-size:20px;margin:0 0 12px;color:#2d2118}
+.seoFaq{border-top:1px solid #e6ddd1;padding:14px 4px}
+.seoFaq:last-child{border-bottom:1px solid #e6ddd1}
+.seoFaq summary{cursor:pointer;font-weight:700;font-size:12px;color:#493729;list-style:none;position:relative;padding-inline-end:28px}
+.seoFaq summary::-webkit-details-marker{display:none}
+.seoFaq summary:after{content:"+";position:absolute;inset-inline-end:3px;top:-3px;color:#a57d49;font-size:19px;font-weight:400}
+.seoFaq[open] summary:after{content:"−"}
+.seoFaq p{font-size:12px;line-height:2.1;color:#796d61;margin:10px 0 0}
+.footer{background:#211a15;color:#eee2d2;padding:38px 0}
+.foot{align-items:center;gap:25px}
+.foot b{font-size:18px;letter-spacing:1px}
+.foot small{color:#b9a893;font-size:10px;line-height:2}
+.foot a{font-size:12px;color:#e9cfaa}
+@media(max-width:980px){.heroGrid{gap:32px}.heroVisual{min-height:350px}.posterOrderGrid{gap:14px}.navin{gap:12px}.links{gap:15px}}
+@media(max-width:700px){.wrap{width:calc(100% - 32px)}.top{font-size:10px}.navin{min-height:70px}.brand{font-size:15px}.brand small{font-size:9px}.mark{width:40px;height:40px;flex-basis:40px}.links{display:none}.actions{gap:6px}.actions .btn{padding:8px 11px;min-height:38px;font-size:10px}.languageSwitch{min-height:38px;padding-inline:9px;font-size:10px}.hero{padding:34px 0 35px;min-height:0}.heroGrid{grid-template-columns:1fr;gap:22px}.heroGrid>div:first-child{max-width:none}.hero h1{font-size:36px;line-height:1.48;margin:12px 0}.hero p{font-size:12px;line-height:2.15}.heroVisual{min-height:290px;max-height:340px}.heroProductImage{inset:6% 18%;width:64%;height:84%}.heroTag{bottom:13px;inset-inline-start:13px;padding:8px 12px}.heroTag b{font-size:13px}.heroTag span{font-size:9px}.heroMeta{gap:5px;margin-top:18px;font-size:10px}.heroMeta span{padding-inline:8px}.trustStrip{padding:15px 0}.trustGrid{gap:8px}.trustItem{display:block;padding:4px 8px}.trustNum{font-size:19px;display:block;margin-bottom:6px}.trustItem b{font-size:10px}.trustItem small{font-size:9px;line-height:1.5}section{padding:45px 0}.sectionHead{margin-bottom:20px}.sectionHead h2{font-size:24px}.sectionHead p{font-size:11px}.posterOrderGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.posterOrderCard{border-radius:3px}.posterOrderCard>div{padding:11px 9px 12px}.posterOrderCard b{font-size:14px}.posterOrderCard small{font-size:8px;letter-spacing:.5px;margin-bottom:9px}.productMessageActions{gap:5px}.productMessageActions a{min-height:42px;padding:7px 5px;font-size:10px}.orderNote{padding:15px 13px;gap:9px;align-items:flex-start;flex-direction:column}.orderNote span{font-size:11px}.orderNote .btn{width:100%;text-align:center}.seoContent{padding:30px 0 28px}.orderSteps{grid-template-columns:1fr;gap:8px;margin:20px 0 32px}.orderStep{min-height:0;padding:14px}.orderStep span{font-size:21px;margin-bottom:4px}.seoFaqList h3{font-size:18px}.seoFaq{padding:12px 3px}.seoFaq summary,.seoFaq p{font-size:11px}.foot{align-items:flex-start;flex-direction:column;gap:14px}}
+@media(max-width:390px){.hero h1{font-size:32px}.heroVisual{min-height:255px}.posterOrderGrid{gap:8px}.posterOrderCard>div{padding:9px 7px}.posterOrderCard b{font-size:13px}.productMessageActions a{font-size:9px}.trustItem small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
 <header class="nav"><div class="wrap navin"><a class="brand" href="#"><div class="mark"><img src="/assets/dana-store-logo.png" alt="DANA STORE" style="width:100%;height:100%;object-fit:cover;border-radius:50%"></div><div>DANA STORE<small>آنلاین‌شاپ دانا · قهوه و نوشیدنی</small></div></a><nav class="links"><a href="#orders">محصولات</a><a href="#footer">ارتباط با ما</a></nav><div class="actions"><button class="btn dark" id="installAppButton" type="button" hidden>نصب اپلیکیشن</button><a class="btn dark" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">اینستاگرام</a><a class="languageSwitch" href="/en/" lang="en" hreflang="en" aria-label="English — View this website in English">English</a></div></div></header>
 <main>
-<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">DANA STORE · GOOD DAY COLLECTION</div><h1>لحظه‌ات را با <span>قهوهٔ خوب</span> شروع کن.</h1><p>مجموعه‌ای از محصولات Good Day؛ مشاهدهٔ صفحهٔ اختصاصی هر محصول و ثبت سفارش مستقیم از واتساپ و اینستاگرام.</p><div class="heroBtns"><a class="btn dark" href="#orders">مشاهدهٔ محصولات</a></div></div><div class="heroVisual"><div class="cup">☕</div><div class="heroTag"><b>Good Day</b><span>یک انتخاب خوش‌طعم برای هر روز</span></div></div></div></section><section class="order" id="orders"><div class="wrap">
+<section class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">DANA STORE · GOOD DAY COLLECTION</div><h1>لحظه‌ات را با <span>قهوهٔ خوب</span> شروع کن.</h1><p>مجموعه‌ای از محصولات Good Day؛ مشاهدهٔ صفحهٔ اختصاصی هر محصول و ثبت سفارش مستقیم از واتساپ و اینستاگرام.</p><div class="heroBtns"><a class="btn dark" href="#orders">مشاهدهٔ محصولات</a><a class="btn outline" href="https://wa.me/989106008116" target="_blank" rel="noopener noreferrer">استعلام در واتساپ</a></div><div class="heroMeta" aria-label="ویژگی‌های فروشگاه"><span>۶ محصول منتخب</span><span>سفارش مستقیم</span><span>ارسال سراسری</span></div></div><div class="heroVisual"><img class="heroProductImage" src="/assets/cappuccino-classic.webp" alt="بسته‌بندی اصلی کاپوچینو کلاسیک Good Day" width="720" height="820" fetchpriority="high" decoding="async"><div class="heroTag"><b>GOOD DAY</b><span>لحظه‌ای آرام، با طعم قهوه</span></div></div></div></section><section class="trustStrip" aria-label="مزیت‌های خرید از دانا"><div class="wrap trustGrid"><div class="trustItem"><span class="trustNum">01</span><div><b>محصولات منتخب Good Day</b><small>کاتالوگ شفاف و تصاویر رسمی</small></div></div><div class="trustItem"><span class="trustNum">02</span><div><b>سفارش مستقیم و آسان</b><small>گفت‌وگوی مستقیم با فروشگاه</small></div></div><div class="trustItem"><span class="trustNum">03</span><div><b>ارسال به سراسر ایران</b><small>هماهنگی مقصد و هزینه پیش از تأیید</small></div></div></div></section>
+<section class="order" id="orders"><div class="wrap">
 <div class="sectionHead"><div><div class="eyebrow">DANA STORE · GOOD DAY</div><h2>محصولات گوددی</h2><p>محصول موردنظرت را انتخاب کن و مستقیم سفارش بده.</p></div></div>
 <div class="posterOrderGrid" id="posterOrderGrid">
 <article class="posterOrderCard"><img src="/assets/pure-black-poster.webp" alt="پوستر پیور بلک" width="900" height="1200" loading="eager" fetchpriority="high" decoding="async"><div><b>پیور بلک</b><small>PURE BLACK</small><div class="productMessageActions"><a class="waMessage contactLink" href="https://wa.me/989106008116?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%88%D9%82%D8%AA%20%D8%A8%D8%AE%DB%8C%D8%B1.%0A%D8%A7%D8%B2%20DANA%20STORE%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D9%BE%DB%8C%D9%88%D8%B1%20%D8%A8%D9%84%DA%A9%20(Good%20Day%20Pure%20Black)%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85.%0A%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D9%88%D8%B2%D8%8C%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%DB%8C%20%D9%88%20%D8%B4%D8%B1%D8%A7%DB%8C%D8%B7%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D8%A7%DB%8C%D9%86%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF.%0A%D8%AF%D8%B1%20%D8%B5%D9%88%D8%B1%D8%AA%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%A8%D9%88%D8%AF%D9%86%D8%8C%20%D9%85%D8%A7%DB%8C%D9%84%20%D8%A8%D9%87%20%D8%AB%D8%A8%D8%AA%20%D8%B3%D9%81%D8%A7%D8%B1%D8%B4%20%D9%87%D8%B3%D8%AA%D9%85.%0A%0A%D9%85%D9%85%D9%86%D9%88%D9%86" target="_blank" rel="noopener noreferrer">واتساپ</a><a class="igMessage contactLink" href="https://www.instagram.com/danastore.abadan/" target="_blank" rel="noopener noreferrer">اینستاگرام</a><a class="productDetailsLink" href="/products/pure-black/" aria-label="جزئیات محصول — پیور بلک">جزئیات محصول</a></div></div></article>
