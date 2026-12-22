@@ -82,8 +82,12 @@ window.addEventListener('appinstalled', function () {
   var isEnglish = document.documentElement.lang === 'en';
   var path = window.location.pathname;
   var isProductPage = path.indexOf('/products/') !== -1;
-  var productWhatsApp = document.querySelector('.productInfo .actions a[href^="https://wa.me/"], .productMessageActions a.waMessage[href^="https://wa.me/"]');
-  var orderUrl = productWhatsApp ? productWhatsApp.href : (isEnglish ? "https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20please%20confirm%20today's%20prices%20and%20availability%20for%20Good%20Day%20products.%20Thank%20you." : "https://wa.me/989106008116?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D9%88%D8%B2%20%D9%88%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20Good%20Day%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF.%20%D9%85%D9%85%D9%86%D9%88%D9%86.");
+  var productWhatsApp = isProductPage
+    ? document.querySelector('.productInfo .actions a[href^="https://wa.me/"]')
+    : null;
+  var orderUrl = isProductPage && productWhatsApp
+    ? productWhatsApp.href
+    : (isEnglish ? "https://wa.me/989106008116?text=Hello%20DANA%20STORE%2C%20please%20confirm%20today's%20prices%20and%20availability%20for%20Good%20Day%20products.%20Thank%20you." : "https://wa.me/989106008116?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%84%D8%B7%D9%81%D8%A7%D9%8B%20%D9%82%DB%8C%D9%85%D8%AA%20%D8%B1%D9%88%D8%B2%20%D9%88%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%DB%8C%20%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA%20Good%20Day%20%D8%B1%D8%A7%20%D8%A7%D8%B9%D9%84%D8%A7%D9%85%20%DA%A9%D9%86%DB%8C%D8%AF.%20%D9%85%D9%85%D9%86%D9%88%D9%86.");
   var catalogUrl = isEnglish ? (isProductPage ? '/en/#orders' : '#orders') : (isProductPage ? '/#orders' : '#orders');
   var bar = document.createElement('nav');
   bar.id = 'dana-mobile-order-bar';
