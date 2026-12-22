@@ -68,3 +68,13 @@ html[lang="en"] .languageSwitch:hover{background:#493422;border-color:#c69a58}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* UX refresh: English LTR trust cues and persistent mobile ordering */
+html[lang="en"] .servicePillars,html[lang="en"] .catalogNote,html[lang="en"] .mobileOrderBar{direction:ltr;text-align:left}
+html[lang="en"] .servicePillar{direction:ltr}
+html[lang="en"] .catalogNote{border-right:1px solid #e8d8c1;border-left:3px solid #c69a58}
+html[lang="en"] .catalogNote strong{color:#382317}
+html[lang="en"] .catalogNote span{color:#705a45}
+html[lang="en"] .heroContact{color:#382317}
+html[lang="en"] .mobileOrderPrimary{background:#24160f;color:#fffaf2}
+html[lang="en"] .mobileOrderSecondary{background:#f3e7d6;color:#382317}
