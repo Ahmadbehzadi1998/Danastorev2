@@ -269,6 +269,46 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Header refinement: balanced desktop alignment and compact, overflow-safe mobile layout */
+.top{min-height:32px;padding:6px 16px;display:flex;align-items:center;justify-content:center;line-height:1.6;text-wrap:balance}
+.nav{position:sticky;top:0;z-index:50;width:100%;isolation:isolate}
+.navin{min-height:72px;height:auto;padding-block:8px;display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(250px,1fr);align-items:center;gap:clamp(12px,2vw,28px)}
+.brand{min-width:0;justify-self:start;gap:10px;line-height:1.45;white-space:nowrap}
+.brand>div:last-child{font-size:clamp(15px,1.25vw,18px)}
+.brand small{font-size:10px;line-height:1.5;white-space:normal}
+.mark{width:44px;height:44px;flex:0 0 44px;outline-offset:2px}
+.links{justify-self:center;align-items:center;gap:clamp(14px,2vw,28px);white-space:nowrap}
+.links a{padding:10px 0;line-height:1.5}
+.actions{justify-self:end;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex-wrap:nowrap}
+.actions .btn,.actions .languageSwitch{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:9px 15px;border-radius:999px;font-size:12px;line-height:1.4;white-space:nowrap}
+.languageSwitch{border:1px solid var(--gold);background:#fffaf2;color:var(--coffee);font-weight:700}
+#installAppButton[hidden]{display:none!important}
+@media(max-width:900px){
+ .navin{grid-template-columns:minmax(0,1fr) auto;min-height:68px;gap:10px}
+ .links{display:none}
+ .actions{gap:6px}
+ .actions .btn,.actions .languageSwitch{min-height:40px;padding:8px 12px;font-size:11px}
+ .mark{width:40px;height:40px;flex-basis:40px}
+ .brand small{font-size:9px}
+}
+@media(max-width:520px){
+ .top{min-height:30px;padding:5px 12px;font-size:10px}
+ .navin{width:94%;min-height:64px;padding-block:7px;gap:8px}
+ .brand{gap:8px}
+ .brand>div:last-child{font-size:14px}
+ .brand small{font-size:8px;max-width:150px}
+ .mark{width:36px;height:36px;flex-basis:36px;border-width:2px}
+ .actions{gap:5px}
+ .actions .btn,.actions .languageSwitch{min-height:36px;padding:7px 9px;font-size:10px}
+}
+@media(max-width:370px){
+ .brand small{display:none}
+ .brand>div:last-child{font-size:13px}
+ .mark{width:33px;height:33px;flex-basis:33px}
+ .actions .btn,.actions .languageSwitch{padding:6px 7px;font-size:9px}
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
