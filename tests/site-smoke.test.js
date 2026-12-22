@@ -96,8 +96,8 @@ test('accessible names on homepage links start with their visible labels',()=>{
 });
 test('sitemap timestamps reflect the current homepage and product UX release',()=>{
  const sitemap=read('sitemap.xml');
- assert.equal((sitemap.match(/<lastmod>2026-12-22<\\/lastmod>/g)||[]).length,14);
- assert.doesNotMatch(sitemap,/<lastmod>2026-12-(?:16|19)<\\/lastmod>/);
+ assert.equal(sitemap.split('<lastmod>2026-12-22</lastmod>').length-1,14);
+ assert.doesNotMatch(sitemap,/<lastmod>2026-12-(?:16|19)<\/lastmod>/);
  for(const [slug] of products)assert.ok(sitemap.includes(`/products/${slug}/`));
 });
 test('robots excludes private API and admin routes',()=>{
