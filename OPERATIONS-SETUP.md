@@ -4,6 +4,7 @@
 
 - CI uses the Node.js 22 LTS runtime, read-only repository permissions, a bounded job timeout, concurrency cancellation, and a manual workflow trigger.
 - The full built-in Node test suite runs with `node --test tests/*.test.js`.
+- AI chat and admin login have a free in-memory per-instance rate-limit fallback when shared KV credentials are absent. It prevents unlimited requests within a warm function instance but is not a globally consistent quota across serverless instances.
 - Changes are isolated to a Preview branch. Production is not modified or promoted.
 
 ## Required manual configuration for the administrator's generative AI
@@ -22,9 +23,13 @@ The admin sign-in also requires:
 
 Do not put any of these values in GitHub, source files, chat, or issue comments. Do not reuse a password or API key that may have been exposed. Keep the admin AI disabled until all required values are configured and tested in Preview. Configure Production only after separate approval and a successful Preview verification.
 
-## Security rollout
+## Free security controls and firewall limits
 
-The current Vercel managed XSS, SQLi and RCE rules are configured in log mode. Do not force global WAF blocks without reviewing matched traffic; managed-rule false positives can affect legitimate customers and search crawlers. Review matching traffic first, then promote high-confidence rules through Preview before Production.
+- The application keeps its existing CSP, HSTS, anti-framing, MIME-sniffing, referrer, and permissions headers.
+- AI customer requests and admin login use application-level in-memory rate limits when shared KV is unavailable. This is a free best-effort fallback and is scoped to each warm serverless instance; it is not a replacement for a shared distributed limiter or edge WAF.
+- Admin endpoints still require a valid signed session. Do not add a public bypass or disable origin validation.
+- Vercel's managed XSS, SQLi and RCE rules remain in the current log-mode configuration. The Vercel API rejected System Bypass with HTTP 402 on this plan. No paid WAF bypass or paid firewall feature is used.
+- A free code change cannot create an edge-level firewall, globally shared rate limiting, or safely override Vercel's platform firewall. Keep the application publicly accessible while retaining these protections.
 
 ## Verification scope
 
