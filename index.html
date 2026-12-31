@@ -314,6 +314,97 @@ body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-
 .languageSwitch{color:#24160f!important;background:#c69a58!important;border:1px solid #c69a58!important;text-shadow:none!important}
 .languageSwitch:hover,.languageSwitch:focus-visible{color:#17120e!important;background:#e0bf8c!important;border-color:#e0bf8c!important}
 .languageSwitch:focus-visible{outline:3px solid #f5ecdf;outline-offset:3px}
+
+/* DANA STORE design-system refinement — preview 2026-12-31 */
+:root{
+  --ink:#24160f;--coffee:#382317;--cream:#f7f0e5;--paper:#fffaf2;
+  --gold:#c69a58;--muted:#6f5b49;--line:#e9ddcc;--green:#23764e;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+  --radius-card:18px;--radius-control:12px;
+  --shadow-card:0 10px 28px rgba(57,36,22,.08);
+  --shadow-hover:0 16px 34px rgba(57,36,22,.13);
+  --motion-fast:160ms ease;--motion-normal:220ms ease;
+}
+html{scroll-padding-top:84px}
+body{min-width:320px;line-height:1.85;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #9a6b2f;outline-offset:3px;border-radius:8px}
+button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+.wrap{width:min(1160px,calc(100% - 40px))}
+.nav{background:rgba(255,250,242,.96);box-shadow:0 3px 16px rgba(57,36,22,.045)}
+.navin{min-height:68px}
+.links,.actions{align-items:center}
+.heroGrid{min-width:0}
+.hero h1{max-width:15ch;line-height:1.32;letter-spacing:-.025em}
+.hero p{font-size:clamp(14px,1.3vw,16px);line-height:2}
+.sectionHead{align-items:flex-end}
+.sectionHead h2{line-height:1.45}
+.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product{min-width:0;border-radius:var(--radius-card);box-shadow:0 4px 16px rgba(57,36,22,.035);transition:transform var(--motion-normal),box-shadow var(--motion-normal),border-color var(--motion-normal)}
+.product:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.photo{min-width:0}
+.photo img{object-position:center}
+.product h3{line-height:1.65}
+.product p{line-height:1.8}
+.posterOrderGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.posterOrderCard{min-width:0;display:flex;flex-direction:column;box-shadow:var(--shadow-card);transition:transform var(--motion-normal),box-shadow var(--motion-normal)}
+.posterOrderCard:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+.posterOrderCard>img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain}
+.posterOrderCard>div{flex:1;display:flex;flex-direction:column;align-items:stretch}
+.posterOrderCard b{overflow-wrap:anywhere}
+.posterOrderCard small{overflow-wrap:anywhere}
+.productMessageActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:auto}
+.productMessageActions a{display:flex;min-width:0;min-height:42px;align-items:center;justify-content:center;text-align:center;padding:9px 7px;border-radius:10px;font-size:12px;font-weight:700;line-height:1.5;transition:background var(--motion-fast),color var(--motion-fast),transform var(--motion-fast)}
+.productMessageActions .waMessage{background:#23764e;color:#fff}
+.productMessageActions .igMessage{background:#382317;color:#fff}
+.productMessageActions .productDetailsLink{grid-column:1/-1;border:1px solid var(--line);background:#fffaf2;color:var(--coffee)}
+.productMessageActions a:active{transform:scale(.98)}
+.orderSteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.orderStep{min-width:0}
+.orderStep small{line-height:1.8}
+.seoFaq summary{cursor:pointer;line-height:1.8}
+.seoFaq summary:focus-visible{outline-offset:5px}
+.footer a{text-underline-offset:4px}
+@media(max-width:800px){
+ .wrap{width:min(100% - 32px,680px)}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .posterOrderGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .orderSteps{grid-template-columns:1fr;gap:10px}
+ .heroGrid{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:16px}
+ .heroVisual{min-height:210px}
+ .sectionHead{align-items:flex-start}
+}
+@media(max-width:520px){
+ .wrap{width:calc(100% - 28px)}
+ .heroGrid{grid-template-columns:1fr}
+ .heroVisual{display:none}
+ .hero h1{font-size:clamp(28px,8vw,36px);max-width:17ch}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .product{padding:9px}
+ .photo{height:clamp(118px,34vw,160px)}
+ .posterOrderGrid{gap:12px 9px}
+ .posterOrderCard{padding:7px}
+ .posterOrderCard b{font-size:12px;min-height:52px}
+ .productMessageActions{grid-template-columns:1fr}
+ .productMessageActions .productDetailsLink{grid-column:auto}
+ .productMessageActions a{min-height:40px;font-size:11px}
+ .orderNote{flex-direction:column;align-items:stretch;text-align:center}
+ .orderNote .btn{width:100%}
+ .actions{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .products{grid-template-columns:1fr}
+ .photo{height:190px}
+ .posterOrderGrid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style></head>
 <body>
 <div class="top">تجربه‌ای تازه از قهوه‌های Good Day · ارسال به سراسر ایران · مستقر در آبادان</div>
