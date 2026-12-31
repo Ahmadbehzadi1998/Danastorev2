@@ -68,3 +68,28 @@ html[lang="en"] .languageSwitch:hover{background:#493422;border-color:#c69a58}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* DANA STORE English responsive and interaction refinements */
+html[lang="en"] body{min-width:320px}
+html[lang="en"] .wrap{width:min(1160px,calc(100% - 40px))}
+html[lang="en"] .hero h1{max-width:16ch}
+html[lang="en"] .productMessageActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[lang="en"] .productMessageActions a{min-width:0;min-height:42px;display:flex;align-items:center;justify-content:center;padding:9px 7px;line-height:1.5}
+html[lang="en"] .productMessageActions .productDetailsLink{grid-column:1/-1}
+html[lang="en"] a:focus-visible,html[lang="en"] button:focus-visible,html[lang="en"] summary:focus-visible{outline:3px solid #d5a85f;outline-offset:4px;border-radius:8px}
+@media(max-width:800px){
+ html[lang="en"] .wrap{width:min(100% - 32px,680px)}
+ html[lang="en"] .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[lang="en"] .posterOrderGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[lang="en"] .orderSteps{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ html[lang="en"] .wrap{width:calc(100% - 28px)}
+ html[lang="en"] .heroGrid{grid-template-columns:1fr}
+ html[lang="en"] .heroVisual{display:none}
+ html[lang="en"] .productMessageActions{grid-template-columns:1fr}
+ html[lang="en"] .productMessageActions .productDetailsLink{grid-column:auto}
+}
+@media(max-width:360px){
+ html[lang="en"] .products,html[lang="en"] .posterOrderGrid{grid-template-columns:1fr}
+}
