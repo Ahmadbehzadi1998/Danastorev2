@@ -88,3 +88,27 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Premium DANA STORE product detail experience */
+:root{--ink:#302116;--coffee:#49301f;--paper:#fbf7ef;--gold:#b58a50;--muted:#766451;--line:#e6d9c6;color-scheme:light}
+html,body{background:var(--paper);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.9}
+.wrap{width:min(1120px,calc(100% - 56px))}
+.top{background:#302116;color:#f7ecdb}
+.nav{background:rgba(251,247,239,.94);border-bottom:1px solid var(--line);box-shadow:0 6px 24px #3928160a}
+.brand,.navlinks{color:#49301f}
+.breadcrumb{padding:28px 0;color:#8a755e}
+.productGrid{gap:clamp(30px,6vw,76px);align-items:start}
+.poster{border:1px solid #e5d7c2;border-radius:24px;background:#f1e7d8;box-shadow:0 20px 50px #49301f12;overflow:hidden}
+.poster img{border-radius:18px}
+.productInfo h1{font-size:clamp(32px,5vw,54px);line-height:1.35;color:#382719}
+.productInfo p{color:#796650;line-height:2.1}
+.actions .btn{border-radius:999px;min-height:48px;transition:transform .25s,background .25s}
+.actions .btn:hover{transform:translateY(-2px)}
+.detailsGrid>div{border:1px solid var(--line);border-radius:18px;background:#fffdf8;padding:22px}
+.related{background:#f4ecdf;padding:60px 0}
+.relatedGrid a{border:1px solid #e5d7c2;border-radius:18px;background:#fffdf8;box-shadow:0 8px 24px #49301f0a;transition:transform .3s,box-shadow .3s}
+.relatedGrid a:hover{transform:translateY(-5px);box-shadow:0 16px 35px #49301f16}
+.footer{background:#302116;color:#f5e9d8}
+a:focus-visible,button:focus-visible{outline:3px solid #a77b43;outline-offset:4px}
+@media(max-width:760px){.wrap{width:calc(100% - 30px)}.productGrid{gap:24px}.poster{max-width:480px;margin:auto}.productInfo h1{font-size:34px}.detailsGrid>div{padding:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

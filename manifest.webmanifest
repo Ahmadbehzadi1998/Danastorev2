@@ -6,8 +6,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#17120e",
-  "theme_color": "#17120e",
+  "background_color": "#fbf7ef",
+  "theme_color": "#302116",
   "description": "DanaStore — فروشگاه آنلاین قهوه‌های Good Day با خدمات‌رسانی به سراسر ایران",
   "id": "/",
   "display_override": [
