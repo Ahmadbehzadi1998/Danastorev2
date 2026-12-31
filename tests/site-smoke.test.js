@@ -128,7 +128,7 @@ test('custom 404 is branded, noindex and links back to the catalogue',()=>{
 });
 test('service worker is versioned for this release and never caches private endpoints',()=>{
  const sw=read('sw.js');
- assert.match(sw,/dana-store-v16-mobile-rendering/);
+ assert.match(sw,/dana-store-v18-premium-hero/);
  assert.match(sw,/url\.pathname\.startsWith\("\/api\/"\)/);
  assert.ok(sw.includes('"\/admin.html"'));
  assert.ok(sw.includes('"\/ai-admin.html"'));
@@ -151,4 +151,17 @@ test('Persian homepage has one consolidated SEO and delivery section with mobile
  assert.match(html,/آیا از شهرهای دیگر ایران هم می‌توانم سفارش بدهم؟/);
  assert.match(html,/@media\(max-width:700px\)[\s\S]*\.posterOrderCard b\{font-size:14px/);
  assert.match(html,/\.seoContent\{padding:30px 0 28px\}/);
+});
+
+test('bilingual homepages use the original Good Day product in the cinematic hero and preserve the six-product catalogue',()=>{
+ const assets=['pure-black-poster.webp','original-3in1-poster.webp','strong-italiano-poster.webp','no-added-sugar-poster.webp','cappuccino-classic-poster.webp','latte-poster.webp'];
+ for(const file of ['index.html','en/index.html']){
+  const html=read(file);
+  assert.match(html,/src="\/assets\/dana-store-logo\.png"/,file+' must keep the original DANA STORE logo');
+  assert.match(html,/class="heroProductImage" src="\/assets\/pure-black\.webp"/,file+' must use the authentic Good Day pack in the hero');
+  for(const asset of assets)assert.ok(html.includes('/assets/'+asset),file+' is missing '+asset);
+  assert.match(html,/https:\/\/wa\.me\/989106008116/,file+' must preserve WhatsApp ordering');
+  assert.match(html,/https:\/\/www\.instagram\.com\/danastore\.abadan\//,file+' must preserve Instagram ordering');
+  assert.match(html,/reveal-ready/,file+' must preserve scroll reveal animations');
+ }
 });
