@@ -88,3 +88,46 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* DANA STORE design-system refinement — preview 2026-12-31 */
+:root{
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+ --space-6:24px;--space-8:32px;--space-12:48px;--space-16:64px;
+ --radius-card:18px;--radius-control:12px;
+ --shadow-card:0 10px 28px rgba(0,0,0,.18);
+ --motion-fast:160ms ease;--motion-normal:220ms ease;
+}
+html{scroll-padding-top:84px}
+body{min-width:320px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+.wrap{width:min(1080px,calc(100% - 40px))}
+.productGrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,3vw,38px)}
+.productInfo,.poster,.detailsGrid>div{min-width:0}
+.poster{border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.poster img{height:auto}
+.actions{align-items:stretch}
+.actions .btn{min-width:0;line-height:1.6;overflow-wrap:anywhere;transition:transform var(--motion-fast),background var(--motion-fast),border-color var(--motion-fast)}
+.actions .btn:active{transform:scale(.985)}
+.relatedGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.relatedGrid a{min-width:0;line-height:1.7;transition:transform var(--motion-fast),border-color var(--motion-fast),background var(--motion-fast)}
+.relatedGrid a:hover{transform:translateY(-2px);border-color:var(--gold)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d5a85f;outline-offset:4px;border-radius:8px}
+@media(max-width:760px){
+ .wrap{width:min(calc(100% - 32px),620px)}
+ .productGrid{display:flex;flex-direction:column;gap:20px}
+ .poster{width:100%;max-width:480px;margin-inline:auto}
+ .productInfo{width:100%}
+ .detailsGrid{grid-template-columns:1fr;gap:20px}
+ .relatedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .wrap{width:calc(100% - 28px)}
+ .navin{gap:8px}
+ .navlinks{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+ .actions{grid-template-columns:1fr}
+ .relatedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
