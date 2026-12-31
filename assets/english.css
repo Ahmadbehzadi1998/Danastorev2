@@ -68,3 +68,15 @@ html[lang="en"] .languageSwitch:hover{background:#493422;border-color:#c69a58}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* English page follows the premium editorial design while remaining LTR */
+html[lang="en"] body{direction:ltr;text-align:left;font-family:Inter,Arial,sans-serif}
+html[lang="en"] .hero h1{letter-spacing:-.045em;line-height:1.18}
+html[lang="en"] .hero p{line-height:1.9}
+html[lang="en"] .heroTag{right:auto;left:30px}
+html[lang="en"] .posterOrderCard{text-align:left}
+html[lang="en"] .posterOrderCard b{letter-spacing:0}
+html[lang="en"] .productMessageActions{direction:ltr}
+html[lang="en"] .seoContentGrid ul,html[lang="en"] .seoContentGrid ol{padding-left:20px;padding-right:0}
+@media(max-width:700px){html[lang="en"] .heroGrid{grid-template-columns:1fr}html[lang="en"] .posterOrderGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){html[lang="en"] .posterOrderCard .productMessageActions{grid-template-columns:1fr}}
